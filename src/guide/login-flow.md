@@ -2,7 +2,7 @@
 
 登录 API 只能操作插件绑定节点下的账号。带 `self_id` 的接口必须同时传入 `platform`，由两者共同定位账号。
 
-本页只列出各步骤请求的 `action` 和 `params`，请求帧的完整格式见 [WebSocket API 格式](/guide/protocol)。示例中的 `self_id` 是要登录的 Bot QQ 号，`platform` 是该账号的平台（`android` 或 `pc`）；账号当前使用的 `protocol`（`qq_phone`、`qq_pad` 或 `linux`）可在 [`get_bot_list`](/api/get_bot_list) 返回项中查看。
+本页只列出各步骤请求的 `action` 和 `params`，请求帧的完整格式见 [WebSocket API 格式](/guide/protocol)。示例中的 `self_id` 是要登录的 Bot QQ 号，`platform` 是该账号的平台（`android` 或 `pc`）；账号当前使用的 `protocol`（`qq_phone`、`qq_pad` 或 `linux`）和内置设备 `device` 可在 [`get_bot_list`](/api/get_bot_list) 返回项中查看。
 
 同一 QQ 可以在 `android` 和 `pc` 平台各有一个账号，查找时要用 `self_id` + `platform`；`protocol` 是账号属性，不参与定位。
 
@@ -42,8 +42,10 @@
 所有账号都先用 [`add_account`](/api/add_account) 添加。`android` 平台账号必须提供密码；`pc` 平台（`linux` 协议）账号可以提供密码，也可以省略密码改用扫码登录：
 
 ```json
-{ "self_id": 123456789, "platform": "android", "protocol": "qq_phone", "password": "YOUR_ACCOUNT_PASSWORD", "device_profile_id": 1, "nt": 1 }
+{ "self_id": 123456789, "platform": "android", "protocol": "qq_phone", "password": "YOUR_ACCOUNT_PASSWORD", "device": "sm-s741n", "nt": 1 }
 ```
+
+`device` 必填，取 [`get_device_profile_list`](/api/get_device_profile_list) 返回的 `device`。设备由服务端内置，没有创建或编辑设备的接口：`android` 账号只能选择 `android` 设备（`sm-s741n`、`sm-s942u`、`sm-s948u`），`pc` 账号只能选择 `pc` 设备（`rainyun-vfpcn1dd`）。设备不存在、与平台不匹配或省略时，添加账号会失败。
 
 ## 发起登录
 

@@ -32,10 +32,10 @@
   "platform": "android",
   "protocol": "qq_phone",
   "device": {
-    "id": 1,
-    "name": "示例设备",
-    "brand": "Xiaomi",
-    "model": "2407FPN8EC"
+    "device": "sm-s741n",
+    "name": "Galaxy S26 FE",
+    "brand": "samsung",
+    "model": "SM-S741N"
   },
   "nickname": "示例账号",
   "status": 1,
