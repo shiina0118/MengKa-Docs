@@ -122,8 +122,6 @@ export default defineConfig({
                 { text: "提交验证码", link: "/api/submit_identity_captcha" },
                 { text: "验证手机号", link: "/api/submit_identity_phone" },
                 { text: "确认短信", link: "/api/confirm_identity_sms" },
-                { text: "注册滑块页面", link: "/api/register_captcha" },
-                { text: "查询滑块结果", link: "/api/captcha_heartbeat" },
               ],
             },
             {

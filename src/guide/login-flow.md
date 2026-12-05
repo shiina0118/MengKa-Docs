@@ -98,14 +98,9 @@ NT 密码登录的常见状态：
 
 ## 滑块验证
 
-`slider_url` 是原始验证地址。若使用萌卡提供的验证页面：
+登录结果为 `next: "slider"` 时，打开响应中的 `slider_url`，让用户完成滑块验证。
 
-1. 调用 [`register_captcha`](/api/register_captcha)，传入 `self_id`、`protocol_id` 和 `slider_url`。
-2. 展示返回的 `captcha_url`，让用户完成验证。
-3. 每隔 1～2 秒调用 [`captcha_heartbeat`](/api/captcha_heartbeat)，传入返回的 `uuid`。
-4. 状态为 `ready` 时，用返回的 `ticket`、`randstr` 提交；状态为 `expired` 时停止查询，重新获取验证页面。
-
-调用 [`ntlogin_submit_slider`](/api/ntlogin_submit_slider)：
+完成后调用 [`ntlogin_submit_slider`](/api/ntlogin_submit_slider)：
 
 ```json
 { "self_id": 123456789, "protocol_id": 0, "ticket": "TICKET", "randstr": "RANDSTR" }

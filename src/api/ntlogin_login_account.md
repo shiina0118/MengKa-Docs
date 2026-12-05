@@ -35,7 +35,7 @@
 
 返回 [NT 登录结果](#login-result)。验证状态可能附带对应的验证地址。`next: "security"` 时，调用 [`ntlogin_get_security_verify_methods`](/api/ntlogin_get_security_verify_methods) 查询可用验证方式，再选择后续操作。
 
-`next` 为 `slider` 时，可以使用原有方式完成滑块，也可以将 `slider_url` 传给 [`register_captcha`](/api/register_captcha)，打开返回的验证页面，通过 [`captcha_heartbeat`](/api/captcha_heartbeat) 获取结果后调用 [`ntlogin_submit_slider`](/api/ntlogin_submit_slider)。
+`next` 为 `slider` 时，打开 `slider_url` 完成滑块验证，再调用 [`ntlogin_submit_slider`](/api/ntlogin_submit_slider) 提交验证结果。
 
 完整处理顺序见[Bot 登录流程](/guide/login-flow)。
 

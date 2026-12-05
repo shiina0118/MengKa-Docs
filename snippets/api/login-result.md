@@ -7,7 +7,7 @@ NT 账号的密码登录返回以下字段。滑块、身份验证、短信或�
 | `code` | number | 结果码，`0` 表示登录成功，常见取值见下表；用于展示和排查 |
 | `message` | string | 结果说明 |
 | `next` | string | 下一步，取值见[登录结果的 next 字段](/guide/login-flow#next)；按 `next` 分支即可 |
-| `slider_url` | string | 滑块验证原始地址，需要滑块验证时出现；可传给 `register_captcha` 获取验证页面 |
+| `slider_url` | string | 滑块验证地址，需要滑块验证时出现；打开后完成验证，再提交 `ticket`、`randstr` |
 | `identity_url` | string | 身份验证地址，需要身份验证且有值时出现 |
 | `security_url` | string | 安全验证地址，需要安全验证且有值时出现 |
 

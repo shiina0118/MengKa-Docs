@@ -27,7 +27,7 @@
 | `ticket` | string | 是 | 当前滑块验证完成后返回的 ticket |
 | `randstr` | string | 是 | 同一次验证返回的 randstr |
 
-可将登录响应的 `slider_url` 交给 [`register_captcha`](/api/register_captcha)，再用 [`captcha_heartbeat`](/api/captcha_heartbeat) 获取验证结果。
+打开登录响应中的 `slider_url` 完成滑块验证，再将验证结果中的 `ticket`、`randstr` 提交到本接口。
 
 ## 返回值
 
