@@ -2,14 +2,15 @@
 
 以事件帧推送，`post_type` 为 `group_notice`，`sub_type` 为 `mute`。需要在认证时声明 `group_event` 权限。
 
-所有事件都包含 `self_id`、`protocol_id` 和 `post_type`，详见[事件概述](/events/#公共字段)。
+所有事件都包含 `self_id`、`platform`、`protocol` 和 `post_type`，详见[事件概述](/events/#公共字段)。
 
 ## 事件内容
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | Bot QQ 号 |
-| `protocol_id` | number | 接收账号的协议 ID，允许为 `0` |
+| `platform` | string | 接收账号的平台：`android` 或 `pc` |
+| `protocol` | string | 接收账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `group_notice` |
 | `sub_type` | string | 固定为 `mute` |
 | `group_id` | number | 群聊 ID |

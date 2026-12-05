@@ -2,7 +2,7 @@
 
 NT 密码登录选择“其他方式”后，用户在 `security_url` 页面完成安全验证，点击“我已完成”时调用此接口，在当前登录会话中继续登录。
 
-仅支持 NT 账号（`nt: 1`），适用于 Android 和 PC（Linux）。账号须属于当前插件节点，并仍处于登录中 / 等待验证状态。WT 账号调用会返回 `ok: false` 和模式不匹配提示。
+仅支持 NT 账号（`nt: 1`），适用于 `android` 和 `pc` 平台。账号须属于当前插件节点，并仍处于登录中 / 等待验证状态。WT 账号调用会返回 `ok: false` 和模式不匹配提示。
 
 无需先调用 `offline_account`，也无需重新调用 `ntlogin_login_account`。本接口保留当前登录会话，不要求传入验证码或验证凭据。
 
@@ -15,7 +15,7 @@ NT 密码登录选择“其他方式”后，用户在 `security_url` 页面完�
   "action": "ntlogin_retry_security_verify",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -25,7 +25,7 @@ NT 密码登录选择“其他方式”后，用户在 `security_url` 页面完�
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 当前正在验证的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 同一次登录使用的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 

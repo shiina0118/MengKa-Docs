@@ -2,14 +2,15 @@
 
 当绑定节点下的 Bot 离线时，插件可接收 `bot_offline`。需要在认证时声明 `bot_offline` 权限。
 
-所有事件都包含 `self_id`、`protocol_id` 和 `post_type`，详见[事件概述](/events/#公共字段)。
+所有事件都包含 `self_id`、`platform`、`protocol` 和 `post_type`，详见[事件概述](/events/#公共字段)。
 
 ## 事件内容
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 离线 Bot QQ 号 |
-| `protocol_id` | number | 离线账号的协议 ID，允许为 `0` |
+| `platform` | string | 离线账号的平台：`android` 或 `pc` |
+| `protocol` | string | 离线账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `bot_offline` |
 | `err_msg` | string | 离线原因；可能为空字符串 |
 | `offline_reason` | string | 离线原因分类，见下表 |

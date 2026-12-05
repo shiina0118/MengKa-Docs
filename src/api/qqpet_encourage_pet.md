@@ -21,7 +21,7 @@
   "action": "qqpet_encourage_pet",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "pet_id": "PET_ID",
       "story_id": "STORY_ID"
@@ -35,7 +35,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 是 | 本次鼓励的宠物及活动 |
 | `transport` | string | 否 | 使用默认值 `oidb`；本接口仅支持该值 |
 

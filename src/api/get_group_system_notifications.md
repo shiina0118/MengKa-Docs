@@ -12,7 +12,7 @@
   "action": "get_group_system_notifications",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 
@@ -124,7 +124,7 @@
   "action": "approve_group_apply",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "request_id": 1234567890,
     "request_type": 1,

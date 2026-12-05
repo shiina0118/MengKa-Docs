@@ -1,11 +1,15 @@
 # update_account
 
-更新当前插件节点内的 Bot 账号配置。
+更新当前插件节点内的 Bot 账号配置。使用 `self_id` 与 `platform` 定位账号，可修改该账号的 `protocol`、密码、设备和登录模式。
 
-保存成功后清空登录缓存，切换协议支持跨平台。
+## 平台与协议
+
+- 定位账号时使用 `self_id` + `platform`，不能通过修改本接口改变账号平台。
+- `protocol` 用于在**同一平台内**更换协议：`android` 平台可在 `qq_phone`、`qq_pad` 之间切换；`pc` 平台只支持 `linux`。
+- 保存成功后会清空该账号的登录状态（即使只修改设备配置或登录模式），需要重新登录。
+- 需要把账号换到另一平台时，请在目标平台另行调用 [`add_account`](/api/add_account)，不能通过本接口跨平台修改。
 
 ## 调用
-
 
 ```json
 {
@@ -14,29 +18,29 @@
   "action": "update_account",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
+    "protocol": "qq_pad",
     "password": "YOUR_ACCOUNT_PASSWORD",
-    "new_protocol_id": 1,
     "device_profile_id": 1,
     "nt": 1
   }
 }
 ```
 
-以上示例将账号设为 NT 模式。保留原登录模式时省略 `nt`；改为 WT 模式时传 `nt: 0`。
+以上示例把 `android` 平台的账号协议改为 `qq_pad`，并设为 NT 模式。保留原登录模式时省略 `nt`；改为 WT 模式时传 `nt: 0`。
 
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | QQ 号 |
-| `protocol_id` | number | 是 | [`get_bot_list`](/api/get_bot_list) 中原账号的 `protocol.id`，允许为 `0` |
-| `password` | string | 视目标协议而定 | 目标为 Android 时必填；目标为 Linux 时可省略或传空，但会清除已保存的密码。需要保留密码时，须显式传入要保留的密码 |
-| `new_protocol_id` | number | 是 | [`get_protocol_list`](/api/get_protocol_list) 返回的目标协议 `id`；不更换协议时传原 ID |
+| `platform` | string | 是 | 账号平台：`android` 或 `pc`，与 `self_id` 共同定位账号 |
+| `protocol` | string | 是 | 目标协议：`android` 平台为 `qq_phone` 或 `qq_pad`，`pc` 平台为 `linux`；不更换协议时传当前协议 |
+| `password` | string | 视平台而定 | `android` 平台必填；`pc` 平台可省略或传空，但会清除已保存的密码。需要保留密码时，须显式传入要保留的密码 |
 | `device_profile_id` | number | 是 | [`get_device_profile_list`](/api/get_device_profile_list) 返回的设备配置 `id` |
 | `nt` | number | 否 | 登录模式：`1` 为 NT，`0` 为 WT；省略时保留原模式 |
 
-账号须离线；目标 `self_id + new_protocol_id` 已存在时拒绝修改。
+账号须离线。`protocol` 必须属于所填 `platform`；否则返回参数错误。
 
 ## 返回值
 

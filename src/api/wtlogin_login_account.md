@@ -1,6 +1,6 @@
 # wtlogin_login_account
 
-发起 WT 密码登录。账号须配置为 `nt: 0`、使用 Android 协议、已保存密码且处于离线状态。NT 账号调用本接口会返回 `ok: false` 和模式不匹配提示。
+发起 WT 密码登录。账号须配置为 `nt: 0`、`platform` 为 `android`、`protocol` 为 `qq_phone` 或 `qq_pad`、已保存密码且处于离线状态。NT 账号调用本接口会返回 `ok: false` 和模式不匹配提示。
 
 ## 调用
 
@@ -9,7 +9,7 @@
   "type": "action",
   "id": "1",
   "action": "wtlogin_login_account",
-  "params": { "self_id": 123456789, "protocol_id": 0 }
+  "params": { "self_id": 123456789, "platform": "android" }
 }
 ```
 
@@ -18,7 +18,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 已添加的账号 QQ 号 |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位账号，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 密码取自账号配置，不在登录请求中传入。添加账号时传 `nt: 0`，或在账号离线时用 [`update_account`](/api/update_account) 修改登录模式。
 

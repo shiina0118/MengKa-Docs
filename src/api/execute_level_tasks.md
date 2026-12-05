@@ -2,7 +2,7 @@
 
 按数组顺序执行指定的 QQ 等级加速任务。
 
-当前按账号绑定协议的 `platform` 分支：Android 执行，PC 暂时跳过，不发送对应业务请求。PC 返回的数据为 `{ self_id, protocol_id, skipped: true, reason: "PC 平台暂时跳过此功能" }`，调用方应先检查 `skipped`。
+当前按账号 `platform` 分支：`android` 执行，`pc` 暂时跳过，不发送对应业务请求。`pc` 返回的数据为 `{ self_id, platform, protocol, skipped: true, reason: "PC 平台暂时跳过此功能" }`，调用方应先检查 `skipped`。
 
 ## 调用
 
@@ -14,7 +14,7 @@
   "action": "execute_level_tasks",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "tasks": [
       "每日登录QQ经典农场",
       "创建小游戏擂台并取得成绩"
@@ -29,7 +29,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `tasks` | string[] | 是 | 非空任务标题数组 |
 
 当前支持的任务标题：

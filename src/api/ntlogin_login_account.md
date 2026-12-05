@@ -1,8 +1,8 @@
 # ntlogin_login_account
 
-对当前节点下配置为 NT 模式（`nt: 1`）的账号发起密码登录，支持 Android 和 PC（Linux）。账号必须已保存密码且处于离线状态。
+对当前节点下配置为 NT 模式（`nt: 1`）的账号发起密码登录，支持 `android` 和 `pc` 平台。账号必须已保存密码且处于离线状态。
 
-未设置密码时返回 `ok: false`，不会自动切换为扫码登录。Linux 扫码登录使用 [`get_login_qr`](/api/get_login_qr)；WT 密码登录使用 [`wtlogin_login_account`](/api/wtlogin_login_account)。
+未设置密码时返回 `ok: false`，不会自动切换为扫码登录。`pc` 平台扫码登录使用 [`get_login_qr`](/api/get_login_qr)；WT 密码登录使用 [`wtlogin_login_account`](/api/wtlogin_login_account)。
 
 ## 调用
 
@@ -14,7 +14,7 @@
   "action": "ntlogin_login_account",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 已用 [`add_account`](/api/add_account) 创建的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 

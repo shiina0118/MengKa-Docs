@@ -1,6 +1,6 @@
 # sdk_auth_api
 
-使用当前在线 Bot 为第三方应用请求 SDK 授权，可选择 `token` 或 `code` 授权类型。目前仅支持 Android 账号。
+使用当前在线 Bot 为第三方应用请求 SDK 授权，可选择 `token` 或 `code` 授权类型。目前仅支持 `android` 平台账号。
 
 ## 调用
 
@@ -14,7 +14,7 @@
   "action": "sdk_auth_api",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "client_id": 1234567890,
     "response_type": "token"
   }
@@ -27,7 +27,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `client_id` | number | 是 | - | 第三方应用 AppID，必须为正整数 |
 | `response_type` | string | 否 | `token` | 授权类型，只支持 `token` 或 `code` |
 | `openapi` | number[] | 否 | `[]` | 申请的权限编号列表，各项为无符号 32 位整数 |

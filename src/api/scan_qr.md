@@ -1,8 +1,8 @@
 # scan_qr
 
-用已登录的 Android Bot 扫描应用登录二维码。`k` 取自二维码链接里的 `k=`。
+用已登录的 `android` 平台 Bot 扫描应用登录二维码。`k` 取自二维码链接里的 `k=`。
 
-仅支持已在线的 Android 账号。Linux 账号需先调用 [`get_login_qr`](/api/get_login_qr) 获取登录二维码，再由本接口扫描该码。
+仅支持已在线的 `android` 平台账号。`pc` 平台账号需先调用 [`get_login_qr`](/api/get_login_qr) 获取登录二维码，再由本接口扫描该码。
 
 ## 调用
 
@@ -14,7 +14,7 @@
   "action": "scan_qr",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "k": "K_FROM_APPLICATION_QR_CODE"
   }
 }
@@ -26,7 +26,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `k` | string | 是 | 应用登录二维码 URL 或其中的 `k` 参数 |
 
 ## 返回值

@@ -7,7 +7,8 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 接收申请的 Bot QQ 号 |
-| `protocol_id` | number | 接收账号的协议 ID，允许为 `0` |
+| `platform` | string | 接收账号的平台：`android` 或 `pc` |
+| `protocol` | string | 接收账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `friend_notice` |
 | `sub_type` | string | 固定为 `apply` |
 | `user_id` | number | 申请者 QQ 号 |
@@ -39,7 +40,8 @@
   "type": "event",
   "data": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
+    "protocol": "qq_phone",
     "post_type": "friend_notice",
     "sub_type": "apply",
     "user_id": 234567890,
@@ -73,6 +75,6 @@
 
 事件可能延迟到达，未收到事件不代表没有待处理申请。可通过 [查询好友申请](/api/get_friend_system_notifications) 获取当前记录，并依据 `pending` 和所需动作是否存在决定是否发起处理。
 
-账号实例重建或服务重启后，同一申请可能再次上报。插件需要跨重启去重时，应保存 `self_id + protocol_id + user_id + request_id`。请保持 `request_id` 为字符串，不要转成 JavaScript `Number`。
+账号重新登录或服务重启后，同一申请可能再次上报。插件需要跨重启去重时，应保存 `self_id + platform + user_id + request_id`。请保持 `request_id` 为字符串，不要转成 JavaScript `Number`。
 
 同意申请使用 [approve_friend_apply](/api/approve_friend_apply)，将上述上下文和 `actions[0].action_info` 传回；拒绝申请使用 [reject_friend_apply](/api/reject_friend_apply)，传入 `actions[1].action_info`。

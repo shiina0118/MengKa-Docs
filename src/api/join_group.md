@@ -14,7 +14,7 @@
   "action": "join_group",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "group_option": 5,
     "apply_msg": "123456"
@@ -28,7 +28,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 要加入的群号，必须大于 `0` |
 | `group_option` | number | 是 | 使用同一目标群的 `get_group_join_info` 查询结果；决定申请条件及结果含义，取值见下表 |
 | `apply_msg` | string | 条件必填 | 申请理由或验证问题的答案；模式 `4`、`5` 必须填写非空白文字，模式 `1`、`2` 可省略，默认为空字符串 |

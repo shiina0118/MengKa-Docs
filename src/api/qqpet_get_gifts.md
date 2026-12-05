@@ -13,7 +13,7 @@
   "action": "qqpet_get_gifts",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "pet_id": "example-pet-id"
     }
@@ -28,7 +28,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | object | 是 | 查询参数 |
 
 ### request
@@ -115,5 +115,5 @@ const videoGifts = response.gifts.filter(
 
 - 缺少 `request.pet_id`、值为空或纯空白时，返回 `request.pet_id 不能为空`。
 - 参数类型错误或 `request` 中包含不支持的字段时，请按参数表修正后重试。
-- 账号不在线、未授权给插件或账号类型不受支持时，请检查 `self_id`、`protocol_id`、插件授权及账号类型。
+- 账号不在线、未授权给插件或账号类型不受支持时，请检查 `self_id`、`platform`、插件授权及账号类型。
 - 请求超时或服务端查询失败会返回接口错误；不要将请求失败当作没有可领取礼包。成功且 `gifts=[]` 才表示本次未返回礼包。

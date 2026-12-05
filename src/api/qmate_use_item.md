@@ -12,7 +12,7 @@
   "action": "qmate_use_item",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "sku_id": "SKU_FROM_INVENTORY"
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号协议 ID，与 self_id 共同定位实例；允许为 0 |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `user_id` | number | 是 | 另一位合养用户的 QQ 号，必须大于 0，不接受 UID |
 | `sku_id` | string | 是 | 从背包取得的非空物品 SKU |
 | `avatar_sub_type` | string | 否 | 外观/皮肤子类型，取背包 skin_options，默认空字符串 |

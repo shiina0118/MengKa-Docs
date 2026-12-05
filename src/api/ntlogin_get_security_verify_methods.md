@@ -12,7 +12,7 @@
   "action": "ntlogin_get_security_verify_methods",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在等待安全验证的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 

@@ -1,8 +1,8 @@
 # auth_qr
 
-用已登录的 Android Bot 确认应用或桌面登录二维码。须先 [`scan_qr`](/api/scan_qr)，再传入相同的 `k` 和扫码返回的 `need_a1`。
+用已登录的 `android` 平台 Bot 确认应用或桌面登录二维码。须先 [`scan_qr`](/api/scan_qr)，再传入相同的 `k` 和扫码返回的 `need_a1`。
 
-仅支持已在线的 Android 账号。确认 Linux 扫码登录后，再用 [`query_login_qr`](/api/query_login_qr) 看目标端是否 `confirmed`。
+仅支持已在线的 `android` 平台账号。确认 `pc` 平台扫码登录后，再用 [`query_login_qr`](/api/query_login_qr) 看目标端是否 `confirmed`。
 
 ## 调用
 
@@ -14,7 +14,7 @@
   "action": "auth_qr",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "k": "K_FROM_APPLICATION_QR_CODE",
     "need_a1": false,
     "skip_phone_confirm": false
@@ -28,7 +28,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `k` | string | 是 | 与 `scan_qr` 相同的二维码 URL 或 `k` |
 | `need_a1` | boolean | 是 | 原样传入本次 `scan_qr` 返回的 `need_a1`；允许为 `false`，不允许省略或为 `null` |
 | `skip_phone_confirm` | boolean | 否 | 自动登录设置：`true` 开启，`false` 关闭；不传则使用服务端默认设置 |
@@ -39,7 +39,7 @@
 
 1. 调用 `scan_qr`，检查返回的 `code`，非 `0` 时先处理业务错误。
 2. 展示 `tips`、`tip` 等安全提示。根据 `auto_login.show_switch` 决定是否展示自动登录选项，`auto_login.switch_state` 表示当前开关状态。
-3. 用户确认后，用同一账号实例、同一 `k` 和扫码返回的 `need_a1` 调用 `auth_qr`。展示了自动登录选项时可传入用户选择的 `skip_phone_confirm`；未展示时省略该参数。
+3. 用户确认后，用同一账号、同一 `k` 和扫码返回的 `need_a1` 调用 `auth_qr`。展示了自动登录选项时可传入用户选择的 `skip_phone_confirm`；未展示时省略该参数。
 
 调用方需保存本次扫码结果，并在确认时传入对应参数。`need_sec_check` 是扫码返回的提示信息，无需传入确认接口。
 

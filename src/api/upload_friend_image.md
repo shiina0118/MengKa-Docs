@@ -12,7 +12,7 @@
   "action": "upload_friend_image",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "file_path": "file:///D:/images/example.png"
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `user_id` | number | 是 | 目标好友 QQ 号 |
 | `file_path` | string | 是 | 后端可访问的本地路径、`file://` 或 HTTP(S) 地址 |
 
@@ -48,7 +48,7 @@
   "action": "send_friend_msg",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "message": [
       {

@@ -20,7 +20,7 @@
       "hb_from": 0
     },
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "sender_id": 234567890,
     "voice_rate_id": "VOICE_RATE_ID_FROM_MATCH_RESULT"
@@ -34,7 +34,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 红包所在群号 |
 | `sender_id` | number | 是 | 红包发送者 QQ 号 |
 | `red_packet` | [RedPacket](#red-packet) | 是 | 同一个语音红包消息段的完整 `data` |
@@ -65,7 +65,7 @@
   "action": "upload_red_packet_voice",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "sender_id": 234567890,
     "red_packet": {
       "listid": "LISTID_FROM_RED_PACKET",
@@ -87,7 +87,7 @@
   "action": "grab_group_voice_red_packet",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "sender_id": 234567890,
     "red_packet": {

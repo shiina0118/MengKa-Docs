@@ -9,7 +9,7 @@
   "type": "action",
   "id": "1",
   "action": "wtlogin_check_sms",
-  "params": { "self_id": 123456789, "protocol_id": 0, "code": "123456" }
+  "params": { "self_id": 123456789, "platform": "android", "code": "123456" }
 }
 ```
 
@@ -18,7 +18,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在登录的账号 QQ 号 |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位账号，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `code` | string | 是 | 用户收到的短信验证码 |
 
 先调用 [`wtlogin_get_sms`](/api/wtlogin_get_sms) 下发验证码。无需传入 `verify_type` 或 `sign`。

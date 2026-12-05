@@ -1,9 +1,15 @@
 # add_account
 
-向当前插件节点添加 Bot 账号，支持 Android 和 PC（Linux）协议。Android 账号必须提供密码，PC 账号可以省略密码。添加后，NT 密码登录调用 [`ntlogin_login_account`](/api/ntlogin_login_account)，WT 密码登录调用 [`wtlogin_login_account`](/api/wtlogin_login_account)；Linux 扫码登录调用 [`get_login_qr`](/api/get_login_qr)。WT 密码登录目前仅支持 Android。
+向当前插件节点添加 Bot 账号。账号身份由 `self_id` 与 `platform` 共同确定，`protocol` 是账号的属性，必须是该平台支持的协议。
+
+- `platform` 为 `android` 时，`protocol` 可选 `qq_phone`、`qq_pad`，必须提供密码。
+- `platform` 为 `pc` 时，`protocol` 只能是 `linux`，可以省略密码，之后改用扫码登录。
+
+添加后，NT 密码登录调用 [`ntlogin_login_account`](/api/ntlogin_login_account)，WT 密码登录调用 [`wtlogin_login_account`](/api/wtlogin_login_account)；`pc` 平台扫码登录调用 [`get_login_qr`](/api/get_login_qr)。WT 密码登录目前仅支持 `android` 平台。
+
+同一 `self_id` 可以在 `android` 和 `pc` 各有一个账号；同一平台内只能有一个账号，协议通过编辑账号更换。
 
 ## 调用
-
 
 ```json
 {
@@ -12,7 +18,8 @@
   "action": "add_account",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
+    "protocol": "qq_phone",
     "password": "YOUR_ACCOUNT_PASSWORD",
     "device_profile_id": 1,
     "nt": 1
@@ -20,15 +27,16 @@
 }
 ```
 
-以上示例添加 NT 账号。添加 WT 账号时将 `nt` 改为 `0`，之后使用 `wtlogin_*` 登录接口。
+以上示例添加一个 `android` 平台、使用 `qq_phone` 协议的 NT 账号。添加 WT 账号时将 `nt` 改为 `0`，之后使用 `wtlogin_*` 登录接口。添加 `pc` 平台账号时，将 `platform` 改为 `"pc"`、`protocol` 改为 `"linux"`。
 
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 5 到 10 位 QQ 号 |
-| `protocol_id` | number | 是 | [`get_protocol_list`](/api/get_protocol_list) 返回的协议 `id`，与 `self_id` 共同定位实例；允许为 `0` |
-| `password` | string | 视协议而定 | 账号密码；Android 协议必填，PC 协议可省略；省略后需显式调用 [`get_login_qr`](/api/get_login_qr) 发起扫码登录 |
+| `platform` | string | 否 | 账号平台：`android` 或 `pc`；省略时按 `protocol` 推导，传入时须与 `protocol` 所属平台一致 |
+| `protocol` | string | 是 | 账号协议：`android` 平台可选 `qq_phone`、`qq_pad`；`pc` 平台只能为 `linux`；取值见 [`get_protocol_list`](/api/get_protocol_list) |
+| `password` | string | 视平台而定 | 账号密码；`android` 平台必填，`pc` 平台可省略；省略后需显式调用 [`get_login_qr`](/api/get_login_qr) 发起扫码登录 |
 | `device_profile_id` | number | 是 | [`get_device_profile_list`](/api/get_device_profile_list) 返回的设备配置 `id` |
 | `nt` | number | 否 | 登录模式：`1` 为 NT，`0` 为 WT；省略时默认 `1` |
 
@@ -39,11 +47,11 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 账号 QQ 号 |
-| `platform` | string | 通信实现，如 `android` |
-| `protocol_id` | number | 协议 ID |
+| `nt` | number | 已保存的登录模式：`1` 为 NT，`0` 为 WT |
+| `platform` | string | 账号平台：`android` 或 `pc` |
+| `protocol` | string | 账号协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `device_profile_id` | number | 设备配置记录 ID |
 | `node_id` | number | 所属节点 ID |
 | `status` | number | 账号状态 |
-| `nt` | number | 已保存的登录模式：`1` 为 NT，`0` 为 WT |
 
-失败时 `action_result` 为 `ok: false`，`error` 为错误原因。
+失败时 `action_result` 为 `ok: false`，`error` 为错误原因。账号已存在、协议不属于所填平台、设备配置不存在或账号正在运行时会失败。

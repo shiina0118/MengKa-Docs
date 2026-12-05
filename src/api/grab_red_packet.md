@@ -12,7 +12,7 @@
   "action": "grab_red_packet",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "sender_id": 234567890,
     "red_packet": {
@@ -27,7 +27,7 @@
 }
 ```
 
-`self_id`、`protocol_id`、`group_id` 取自群消息事件，`sender_id` 为事件中的 `sender.user_id`，`red_packet` 为消息中 `red_packet` 消息段的完整 `data`。
+`self_id`、`platform`、`group_id` 取自群消息事件，`sender_id` 为事件中的 `sender.user_id`，`red_packet` 为消息中 `red_packet` 消息段的完整 `data`。
 
 以上示例用于普通红包。普通红包支持传入 `claim_token`，也可省略，由本接口自动获取。凭据获取失败时会返回错误，红包不会被领取。
 
@@ -39,7 +39,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 红包所在群号 |
 | `sender_id` | number | 是 | 红包发送人 QQ 号 |
 | `red_packet` | [RedPacket](#red-packet) | 是 | 收到的 `red_packet` 消息段 `data` |
@@ -73,7 +73,7 @@
   "action": "send_group_msg",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "message": [
       {
@@ -96,7 +96,7 @@
   "action": "grab_red_packet",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "sender_id": 234567890,
     "red_packet": {

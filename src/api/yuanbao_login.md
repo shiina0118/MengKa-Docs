@@ -1,6 +1,6 @@
 # yuanbao_login
 
-使用当前在线 Bot 登录元宝，返回该账号的元宝登录票据。目前仅支持 Android 账号。
+使用当前在线 Bot 登录元宝，返回该账号的元宝登录票据。目前仅支持 `android` 平台账号。
 
 请自行保存返回的票据。需要刷新票据时调用 [yuanbao_refresh_ticket](/api/yuanbao_refresh_ticket)。
 
@@ -13,7 +13,7 @@
   "action": "yuanbao_login",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 
 ## 返回值
 
@@ -47,6 +47,6 @@
 
 - 元宝要求官方安全验证时，`error` 中附带验证链接，需在手机上打开完成验证后重新调用。
 - 账号处于冷静期，或未注册元宝且要求绑定手机号时，无法自动登录，`error` 中说明原因。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。
 
 返回的票据可直接登录该账号的元宝，请勿写入日志或转发给不可信方。

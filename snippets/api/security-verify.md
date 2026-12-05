@@ -1,6 +1,6 @@
 ## NT 安全验证方式（SecurityVerify） {#security-verify}
 
-以下结构适用于 NT 账号（`nt: 1`）。`reason` 和 `methods` 原样转发服务端返回的对象，下表只列出常用字段。PC（Linux）账号的两者为同一对象。
+以下结构适用于 NT 账号（`nt: 1`）。`reason` 和 `methods` 原样转发服务端返回的对象，下表只列出常用字段。`pc` 平台（`linux` 协议）账号的两者为同一对象。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@
 | 包含多个值 | 同时支持多种验证方式 | 选择任意一种可用方式 |
 | 不包含 `3`、`4`、`10` | 需要其他验证方式 | 打开登录结果中的 `security_url`，用户完成后调用 [`ntlogin_retry_security_verify`](/api/ntlogin_retry_security_verify) 继续登录，见[其他方式](/guide/login-flow#other-security) |
 
-PC（Linux）账号始终支持扫码验证，`verify_list` 总会包含 `10`。
+`pc` 平台（`linux` 协议）账号始终支持扫码验证，`verify_list` 总会包含 `10`。
 
 `3` 和 `4` 共用 `methods.sms_phone.sign`，区别只在调用 `ntlogin_get_sms` / `ntlogin_check_sms` 时传的 `verify_type`。可用类型以 `verify_list` 为准，不要写死。
 

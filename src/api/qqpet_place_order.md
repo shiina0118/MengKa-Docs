@@ -16,7 +16,7 @@
   "action": "qqpet_place_order",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "account": {
         "platform": 1,
@@ -43,7 +43,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 否 | 本次操作的参数，默认 `{}` |
 
 ### request（Request） {#request}
@@ -51,7 +51,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `account` | [Account](#request-account) | 否 | 本次购买的账号和宠物信息 |
-| `currency_type` | number | 否 | 币种，Android页面示例为1001 |
+| `currency_type` | number | 否 | 币种，`android` 平台页面示例为1001 |
 | `goods` | [Good[]](#request-goods) | 否 | 购买的商品列表 |
 | `scene` | number | 否 | 购买场景；洗护用品示例为21 |
 
@@ -59,8 +59,8 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `platform` | number | 否 | 购买平台值，Android示例为1 |
-| `currency_type` | number | 否 | 币种，Android页面示例为1001 |
+| `platform` | number | 否 | 业务平台值，与账号的 `platform` 不同；`android` 平台账号示例为 `1` |
+| `currency_type` | number | 否 | 币种，`android` 平台页面示例为1001 |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
 
 ### request.goods[]（Good） {#request-goods}

@@ -6,7 +6,6 @@
 
 ## 调用
 
-
 ```json
 {
   "type": "action",
@@ -14,20 +13,19 @@
   "action": "query_login_qr",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 2
+    "platform": "pc"
   }
 }
 ```
-
 
 ## 参数
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在扫码登录的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台，固定为 `pc`；账号协议必须是 `linux` |
 
-账号必须处于扫码登录中，即 Linux 账号已调用过 [`get_login_qr`](/api/get_login_qr)。
+账号必须处于扫码登录中，即 `pc` 平台的 `linux` 账号已调用过 [`get_login_qr`](/api/get_login_qr)。
 
 账号正在密码登录或其他验证时，调用本接口返回 `ok: false`，不会改变当前登录步骤。
 

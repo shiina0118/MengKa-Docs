@@ -12,7 +12,7 @@
   "action": "get_sent_profile_likes",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "page_size": 30,
     "next_mid": "0"
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `page_size` | number | 否 | `30` | 每页条数，整数。范围为 `1`～`53`；超出范围或传 `null` 时报错 |
 | `next_mid` | string | 否 | `"0"` | 分页游标，第一页传 `"0"`，后续原样传上一页返回的值；必须为非负十进制整数字符串，最大值为 `"9223372036854775807"` |
 

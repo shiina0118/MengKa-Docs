@@ -11,7 +11,7 @@
   "action": "set_group_card",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "user_id": 123456789,
     "card": "示例群昵称"
@@ -24,7 +24,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 群聊 ID，必须为大于 `0` 的整数 |
 | `user_id` | number | 否 | 目标成员 QQ 号；省略或传 `0` 时默认修改当前 Bot 自己的群名片。修改其他成员时需具备相应群管理权限 |
 | `card` | string | 是 | 新的群名片（群昵称），传空字符串 `""` 清除群名片 |

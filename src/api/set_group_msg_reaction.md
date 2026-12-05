@@ -13,7 +13,7 @@
   "action": "set_group_msg_reaction",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "msg_seq": 123,
     "emoji_id": "76",
@@ -30,7 +30,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号，必须大于 `0` |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位账号实例，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 目标群号，必须大于 `0` |
 | `msg_seq` | number | 是 | 目标群消息的序号，必须大于 `0` |
 | `emoji_id` | string | 是 | 表情 ID，不能为空或纯空白字符串；必须以字符串传入 |
@@ -50,7 +50,7 @@ QQ 系统表情的 `emoji_id` 使用表情 ID 的十进制字符串形式，例�
   "action": "set_group_msg_reaction",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "msg_seq": 123,
     "emoji_id": "76",

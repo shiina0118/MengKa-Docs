@@ -12,7 +12,7 @@
   "action": "get_qzone_friend_feeds",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `attach_info` | string | 否 | 下一页游标；首包省略，翻页时传上一页返回的 `attach_info` |
 | `refresh_id` | string | 否 | 分页会话标识；首包可省略，由后端生成。传 `attach_info` 时必须同时传上一页的 `refresh_id` |
 | `last_feed_union_id` | string | 否 | 分页辅助标识，标准 Base64 字符串；翻页时原样传回上一页的同名字段，可为空字符串。非空时必须同时传 `attach_info` |
@@ -56,7 +56,7 @@
 
 ## 查询下一页
 
-首包请求保持上面的调用方式。收到成功响应后，将三个分页字段一起传回同一个账号实例：
+首包请求保持上面的调用方式。收到成功响应后，将三个分页字段一起传回同一个账号：
 
 ```json
 {
@@ -65,7 +65,7 @@
   "action": "get_qzone_friend_feeds",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "attach_info": "NEXT_PAGE_CURSOR",
     "refresh_id": "123456789_1710000000000",
     "last_feed_union_id": "CgRGRUVE"

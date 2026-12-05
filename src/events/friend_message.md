@@ -2,14 +2,15 @@
 
 以事件帧推送，`post_type` 为 `friend_message`。需要在认证时声明 `friend_message` 权限。
 
-所有事件都包含 `self_id`、`protocol_id` 和 `post_type`，详见[事件概述](/events/#公共字段)。
+所有事件都包含 `self_id`、`platform`、`protocol` 和 `post_type`，详见[事件概述](/events/#公共字段)。
 
 ## 事件内容
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | Bot QQ 号 |
-| `protocol_id` | number | 接收账号的协议 ID，允许为 `0` |
+| `platform` | string | 接收账号的平台：`android` 或 `pc` |
+| `protocol` | string | 接收账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `friend_message` |
 | `msg` | [Msg](#msg) | 消息标识 |
 | `sender` | [Sender](#sender) | 发送者 |
@@ -37,7 +38,7 @@
 [{ "type": "video", "data": { "file_id": "VIDEO_FILE_ID" } }]
 ```
 
-查询下载地址只需传入 `self_id`、`protocol_id` 和 `file_id`。当前 `send_friend_msg` 尚不支持发送语音、视频段。
+查询下载地址只需传入 `self_id`、`platform` 和 `file_id`。当前 `send_friend_msg` 尚不支持发送语音、视频段。
 
 ## 名称示例
 

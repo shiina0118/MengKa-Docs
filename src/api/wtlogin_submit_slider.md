@@ -11,7 +11,7 @@
   "action": "wtlogin_submit_slider",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "ticket": "TICKET_FROM_CAPTCHA",
     "randstr": "RANDSTR_FROM_CAPTCHA"
   }
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在登录的账号 QQ 号 |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位账号，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `ticket` | string | 是 | 当前滑块验证完成后返回的 ticket |
 | `randstr` | string | 是 | 同一次验证返回的 randstr |
 

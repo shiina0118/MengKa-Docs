@@ -19,7 +19,7 @@
   "action": "ntlogin_check_sms",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "verify_type": 4,
     "sign": "NEW_SIGN_FROM_GET_SMS",
     "code": "123456"
@@ -33,7 +33,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在登录的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `verify_type` | number | 是 | 短信验证类型，`4` 接收短信，`3` 发送短信 |
 | `sign` | string | 是 | `ntlogin_get_sms` **新返回**的 sign |
 | `code` | string | 视类型 | `verify_type` 为 `4` 时必填；为 `3` 时不需要传 |

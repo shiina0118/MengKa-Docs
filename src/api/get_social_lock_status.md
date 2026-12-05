@@ -1,6 +1,6 @@
 # get_social_lock_status
 
-查询当前在线 Bot 账号是否被限制社交。支持 Android 和 PC 账号，每次调用查询当前状态。
+查询当前在线 Bot 账号是否被限制社交。支持 `android` 和 `pc` 平台账号，每次调用查询当前状态。
 
 ## 调用
 
@@ -12,7 +12,7 @@
   "action": "get_social_lock_status",
   "params": {
     "self_id": 1577159758,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -23,7 +23,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 当前节点下的在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位实例，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 只能查询所选 Bot 账号自身的状态，无需传入目标 QQ 号。
 

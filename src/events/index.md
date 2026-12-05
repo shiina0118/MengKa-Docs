@@ -69,12 +69,13 @@ WebSocket 连接（正向和反向）支持账号、好友、群聊相关事件�
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 接收事件的 Bot QQ 号 |
-| `protocol_id` | number | 接收事件的账号协议 ID，允许为 `0` |
+| `platform` | string | 接收事件的账号平台：`android` 或 `pc` |
+| `protocol` | string | 接收事件的账号当前协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 事件大类 |
 
 通知事件额外包含 `sub_type`，用于区分具体通知。
 
-事件中的 `self_id + protocol_id` 精确定位接收实例。回复消息时直接使用这两个字段，避免同一 QQ 的手机、平板、手表账号混用。
+事件中的 `self_id + platform` 定位接收账号，`protocol` 表示该账号当前使用的协议。回复消息时直接使用 `self_id` 和 `platform`，避免同一 QQ 的 `android` 与 `pc` 账号混用。
 
 ## 名称字段
 

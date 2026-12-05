@@ -20,7 +20,7 @@
       "hb_from": 0
     },
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "sender_id": 234567890,
     "file_path": "file:///D:/audio/example.mp3"
   }
@@ -33,7 +33,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `sender_id` | number | 是 | 红包发送者 QQ 号 |
 | `red_packet` | [RedPacket](#red-packet) | 是 | 收到的语音红包消息段 `data`，保留完整对象供后续领取使用 |
 | `file_path` | string | 是 | 后端可访问的本地路径、`file://`、HTTP(S) 地址，或 `base64://` / Base64 data URL |

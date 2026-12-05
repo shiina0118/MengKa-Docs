@@ -2,7 +2,7 @@
 
 查询指定用户（或指定样式）的 QQ 等级图标官方资源包直链与等级图标切片序列。后端仅通过 SSO 查询名片/等级与 `scupdate.handle` 资源元数据，不下载或落盘缓存压缩包。
 
-支持 Android 和 Linux（PC）账号。Android 账号会自动读取目标用户当前佩戴的个性等级图标样式（未佩戴时为默认样式 `136`）；Linux 账号未显式传入 `style_id` 时使用默认样式 `136`。
+支持 `android` 和 `pc` 平台账号。`android` 平台账号会自动读取目标用户当前佩戴的个性等级图标样式（未佩戴时为默认样式 `136`）；`pc` 平台账号（协议为 `linux`）未显式传入 `style_id` 时使用默认样式 `136`。
 
 ## 调用
 
@@ -15,7 +15,7 @@
   "action": "get_qq_level_icons",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -29,7 +29,7 @@
   "action": "get_qq_level_icons",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890
   }
 }
@@ -44,7 +44,7 @@
   "action": "get_qq_level_icons",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "style_id": 136,
     "level": 75
   }
@@ -56,7 +56,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `user_id` | number | 否 | 目标 QQ 号；当未同时显式指定 `style_id` 和 `level` 时用于查询目标账号，省略时默认查询当前 Bot |
 | `style_id` | number | 否 | 覆盖等级图标样式 ID（非负整数，`0` 会归一为默认样式 `136`） |
 | `level` | number | 否 | 覆盖用于拆解图标序列的 QQ 等级数值（非负整数） |

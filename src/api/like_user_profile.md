@@ -12,7 +12,7 @@
   "action": "like_user_profile",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "like_count": 1
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `user_id` | number | 是 | - | 目标 QQ 号 |
 | `like_count` | number | 否 | `1` | 点赞次数，整数；省略或传 `0` 时按 `1` 处理，负数报错 |
 

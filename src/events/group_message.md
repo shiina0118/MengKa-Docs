@@ -2,14 +2,15 @@
 
 以事件帧推送，`post_type` 为 `group_message`。需要在认证时声明 `group_message` 权限。
 
-所有事件都包含 `self_id`、`protocol_id` 和 `post_type`，详见[事件概述](/events/#公共字段)。
+所有事件都包含 `self_id`、`platform`、`protocol` 和 `post_type`，详见[事件概述](/events/#公共字段)。
 
 ## 事件内容
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | Bot QQ 号 |
-| `protocol_id` | number | 接收账号的协议 ID，允许为 `0` |
+| `platform` | string | 接收账号的平台：`android` 或 `pc` |
+| `protocol` | string | 接收账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `group_message` |
 | `group_id` | number | 群聊 ID |
 | `group_name` | string | 群聊名称，可能省略 |
@@ -21,7 +22,7 @@
 
 点击类型列可查看本页对应的嵌套字段表。
 
-对该消息添加表情回应时，调用 [`set_group_msg_reaction`](/api/set_group_msg_reaction)，传入事件中的 `self_id`、`protocol_id`、`group_id`，并将 `msg.seq` 用作 `msg_seq`。
+对该消息添加表情回应时，调用 [`set_group_msg_reaction`](/api/set_group_msg_reaction)，传入事件中的 `self_id`、`platform`、`group_id`，并将 `msg.seq` 用作 `msg_seq`。
 
 图片段的 `data` 包含 `file_id` 和 `url`；语音、视频段的 `data` 只包含 `file_id`。收到群语音、群视频时不会立即查询下载地址，需要地址时分别调用 [`get_group_voice_url`](/api/get_group_voice_url) 或 [`get_group_video_url`](/api/get_group_video_url)。
 

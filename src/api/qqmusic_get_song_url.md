@@ -2,7 +2,7 @@
 
 使用已保存的 QQ 音乐登录票据，换取单曲的播放/下载地址（CDN `sip` + `purl` + `vkey`）。
 
-地址由服务端按账号权限下发；没有试听/播放权限时 `purl` 为空，原因见返回中的 `errtype`、`tips`。一次换一首歌。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 Android 账号。
+地址由服务端按账号权限下发；没有试听/播放权限时 `purl` 为空，原因见返回中的 `errtype`、`tips`。一次换一首歌。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 `android` 平台账号。
 
 ## 调用
 
@@ -15,7 +15,7 @@
   "action": "qqmusic_get_song_url",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "musickey": "MUSICKEY",
     "song_mid": "0039MnYb0qxYhV"
   }
@@ -27,7 +27,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号，须与票据所属账号一致 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `musickey` | string | 是 | - | 最近一次登录或刷新返回的 `musickey` |
 | `song_mid` | string | 是 | - | 歌曲 MID，可从 [qqmusic_search_song](/api/qqmusic_search_song) 的 `body.item_song[].mid` 获取 |
 | `song_type` | number | 否 | `0` | 歌曲类型，通常不传或传 `0` |
@@ -96,6 +96,6 @@
 - 歌曲不存在时，`error` 中包含服务端返回码。
 - 票据无效或已过期时，`error` 中包含「票据无效或已过期」，此时需调用 [qqmusic_login](/api/qqmusic_login) 重新获取票据。
 - `purl` 为空但接口本身成功时，`data` 正常返回，原因看 `errtype`、`tips`（如需要购买、无版权等）。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。
 
 `musickey` 是账号凭据，请勿写入日志或转发给不可信方。

@@ -9,7 +9,8 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | Bot QQ 号 |
-| `protocol_id` | number | 接收账号的协议 ID，允许为 `0` |
+| `platform` | string | 接收账号的平台：`android` 或 `pc` |
+| `protocol` | string | 接收账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 固定为 `friend_notice` |
 | `sub_type` | string | 固定为 `decrease` |
 | `user_id` | number | 被移除好友的 QQ 号，未知时省略 |
@@ -33,7 +34,8 @@
   "type": "event",
   "data": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
+    "protocol": "qq_phone",
     "post_type": "friend_notice",
     "sub_type": "decrease",
     "user_id": 234567890,

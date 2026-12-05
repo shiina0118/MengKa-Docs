@@ -12,7 +12,7 @@
   "type": "action",
   "id": "filtered-friends-1",
   "action": "get_filtered_friend_notifications",
-  "params": { "self_id": 123456789, "protocol_id": 0, "page_size": 50 }
+  "params": { "self_id": 123456789, "platform": "android", "page_size": 50 }
 }
 ```
 
@@ -22,11 +22,11 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `page_size` | number | 否 | 每页请求条数，整数，范围 1–50；省略时默认 50，不接受 `null` |
 | `cookie` | string | 否 | 分页游标，标准 Base64 字符串；首次省略或传 `""`，下一页原样传入上一次响应的 `cookie`，不接受 `null` |
 
-每次调用只查询一页，超时为 30 秒。`cookie` 必须来自同一账号实例的上一页响应，不要自行构造、解析或修改。不支持通过页码直接跳转。
+每次调用只查询一页，超时为 30 秒。`cookie` 必须来自同一账号的上一页响应，不要自行构造、解析或修改。不支持通过页码直接跳转。
 
 参数无效、查询失败、超时或响应无效时返回 `ok: false` 和 `error`，不会把失败当作空列表。
 
@@ -80,7 +80,7 @@
 
 ## 查询下一页
 
-当 `has_more` 为 `true` 时，保持 `self_id`、`protocol_id` 和 `page_size` 不变，将最近一页响应的 `cookie` 原样传入下一次请求。无需重新编码该字符串。
+当 `has_more` 为 `true` 时，保持 `self_id`、`platform` 和 `page_size` 不变，将最近一页响应的 `cookie` 原样传入下一次请求。无需重新编码该字符串。
 
 ```json
 {
@@ -89,7 +89,7 @@
   "action": "get_filtered_friend_notifications",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "page_size": 50,
     "cookie": "AP8B"
   }
@@ -100,7 +100,7 @@
 
 ## 处理申请
 
-使用本次查询的 `self_id`、`protocol_id` 和记录中的 `user_id`：
+使用本次查询的 `self_id`、`platform` 和记录中的 `user_id`：
 
 - 接受申请：调用 [approve_filtered_friend_apply](/api/approve_filtered_friend_apply)。
 - 不接受并移除通知：调用 [delete_filtered_friend_notification](/api/delete_filtered_friend_notification)。这是删除通知，不是普通申请的拒绝或拉黑。

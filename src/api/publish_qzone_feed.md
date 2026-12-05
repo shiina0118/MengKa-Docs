@@ -12,7 +12,7 @@
   "action": "publish_qzone_feed",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "content": "你好，今天也要开心。",
     "visibility": 1,
     "self_delete_after_one_day": false,
@@ -27,7 +27,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `content` | string | 条件必填 | - | 动态文本，不能只包含空白字符；与 `segments` 二选一，也可直接携带原始空间 @、表情标记 |
 | `segments` | QzonePublishFeedSegment[] | 条件必填 | - | 按顺序排列的文本、@ 和空间表情片段；与 `content` 二选一，见下方示例 |
 | `visibility` | number | 否 | `1` | `1` 所有人可见、`2` 好友可见、`5` 仅自己可见 |
@@ -41,7 +41,7 @@
 ```json
 {
   "self_id": 123456789,
-  "protocol_id": 0,
+  "platform": "android",
   "segments": [
     { "type": "text", "text": "和 " },
     { "type": "mention", "user_id": 987654321, "nickname": "小明" },
@@ -65,7 +65,7 @@
 ```json
 {
   "self_id": 123456789,
-  "protocol_id": 0,
+  "platform": "android",
   "content": "和 @{uin:987654321,nick:小明,who:1,auto:1} 一起出门😀 [em]e10011[/em]"
 }
 ```

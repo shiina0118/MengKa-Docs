@@ -14,7 +14,7 @@
   "action": "ntlogin_query_security_verify_qr",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "guarantee_token": "GUARANTEE_TOKEN_FROM_VERIFY_QR"
   }
 }
@@ -26,7 +26,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在等待安全验证的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `guarantee_token` | string | 是 | `ntlogin_get_security_verify_qr` 返回的轮询 token |
 
 ## 返回值
@@ -55,7 +55,7 @@
 { code: 0, message: '登录成功', status: 'confirmed', status_code: 1, next: 'done' }
 ```
 
-已取消（仅 PC 账号，用户在手机上取消了授权）：
+已取消（仅 `pc` 平台账号，用户在手机上取消了授权）：
 
 ```js
 { code: 0, message: '扫码验证已取消', status: 'canceled', status_code: 4, next: 'security' }

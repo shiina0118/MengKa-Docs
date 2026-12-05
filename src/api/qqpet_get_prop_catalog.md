@@ -22,7 +22,7 @@
   "action": "qqpet_get_prop_catalog",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "app_id": "357",
       "pet_id": "PET_ID",
@@ -38,7 +38,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 是 | 查询条件 |
 | `transport` | string | 否 | 默认 `oidb`，仅支持该值 |
 
@@ -48,7 +48,7 @@
 | --- | --- | --- | --- |
 | `app_id` | string | 是 | 正 uint64 十进制整数字符串；`"356"` 学习、`"357"` 打工 |
 | `pet_id` | string | 是 | 宠物 ID，不能为空，不能用 QQ 号代替 |
-| `platform` | string | 是 | 客户端平台值；Android 使用 `"1"`，十进制整数字符串 |
+| `platform` | string | 是 | 业务平台值，与账号的 `platform` 不同；`android` 平台账号使用 `"1"`，十进制整数字符串 |
 | `client_version` | string | 是 | 目标账号使用的 QQ 客户端版本，不能为空，例如 `"9.3.80"` |
 
 整数参数也接受 JSON 整数；64 位值建议始终传字符串，避免精度丢失。上述参数不自动补齐。
@@ -88,5 +88,5 @@
 
 - 目录中的价格不是库存；购买数量限制也不是活动使用次数限制。
 - 库存应以当前活动查询和使用结果为准，不要只依赖可能过时的目录持有数量。
-- 缺少必填参数、非正整数类别、非法字段或字段类型会报错；账号离线、非 Android 账号及服务端拒绝也会报错。
+- 缺少必填参数、非正整数类别、非法字段或字段类型会报错；账号离线、非 `android` 平台账号及服务端拒绝也会报错。
 - 空目录不表示商品可免费购买；价格、购买条件与最终扣费以服务端实际处理为准。

@@ -12,7 +12,7 @@
   "action": "approve_group_invite",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "msg_seq": 123
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `group_id` | number | 是 | 邀请加入的群聊 ID |
 | `msg_seq` | number | 是 | 邀请卡片中的消息序列号 |
 
@@ -91,7 +91,7 @@
 
 1. 收到 `friend_message` 事件后，在 `message` 中查找 `type` 为 `ark` 且 `data.bizsrc` 为 `qun.invite` 的消息段。
 2. 读取该消息段的 `data.meta.news.jumpUrl`，从链接查询参数中取出 `groupcode` 和 `msgseq`。
-3. 两者均为有效数字时，以事件的 `self_id`、`protocol_id` 和取出的值发送请求：
+3. 两者均为有效数字时，以事件的 `self_id`、`platform` 和取出的值发送请求：
 
 ```json
 {
@@ -100,7 +100,7 @@
   "action": "approve_group_invite",
   "params": {
     "self_id": 135792468,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "msg_seq": 1234567890
   }

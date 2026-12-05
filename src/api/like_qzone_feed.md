@@ -12,7 +12,7 @@
   "action": "like_qzone_feed",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "feed": {},
     "like_style_id": 201807
   }
@@ -29,7 +29,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `feed` | [QzoneFeed](#qzone-feed) | 是 | `get_qzone_friend_feeds` 返回的完整动态对象 |
 | `like_style_id` | number | 否 | 个性点赞样式 ID，使用正整数，范围 `1`～`2147483647`；省略或传 `0` 表示普通点赞 |
 

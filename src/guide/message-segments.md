@@ -7,7 +7,7 @@
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 在线 Bot QQ 号 |
-| `protocol_id` | number | 账号的协议 ID，与 `self_id` 共同定位实例 |
+| `platform` | string | 账号平台：`android` 或 `pc`，与 `self_id` 共同定位账号 |
 | `group_id` | number | 目标群聊 ID |
 | `message` | [Segment[]](#发送消息段) | 消息段数组 |
 
@@ -114,7 +114,7 @@ QQ 原生表情：
   "action": "send_group_msg",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "group_id": 987654321,
     "message": [{ "type": "image", "data": { "file_id": "FILE_ID" } }]
   }
@@ -137,7 +137,7 @@ QQ 原生表情：
 读取收到的合并转发消息：调用 [`get_group_forward_msg`](/api/get_group_forward_msg)，返回 `res_id` 和 `messages`。
 
 ```json
-{ "self_id": 123456789, "protocol_id": 0, "sender_id": 234567890, "res_id": "RES_ID" }
+{ "self_id": 123456789, "platform": "android", "sender_id": 234567890, "res_id": "RES_ID" }
 ```
 
 创建仅包含文本的合并转发消息：调用 [`upload_group_forward_msg`](/api/upload_group_forward_msg)，再把返回的 `message` 原样作为 `send_group_msg` 的 `message` 参数发送。
@@ -145,7 +145,7 @@ QQ 原生表情：
 ```json
 {
   "self_id": 123456789,
-  "protocol_id": 0,
+  "platform": "android",
   "group_id": 987654321,
   "messages": [
     {

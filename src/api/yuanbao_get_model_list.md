@@ -1,6 +1,6 @@
 # yuanbao_get_model_list
 
-使用保存的元宝登录票据获取可用的对话模型列表。目前仅支持 Android 账号。
+使用保存的元宝登录票据获取可用的对话模型列表。目前仅支持 `android` 平台账号。
 
 ## 调用
 
@@ -13,7 +13,7 @@
   "action": "yuanbao_get_model_list",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "token": "TOKEN",
     "user_id": "USER_ID"
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号，须与票据所属账号一致 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `token` | string | 是 | - | 最近一次 [yuanbao_login](/api/yuanbao_login) 或 [yuanbao_refresh_ticket](/api/yuanbao_refresh_ticket) 返回的 `token` |
 | `user_id` | string | 是 | - | 同一次返回的 `user_id` |
 
@@ -86,4 +86,4 @@
 
 - 票据无效或已过期时，`error` 为 `获取元宝模型列表失败: 票据无效或已过期`，此时请先调用 [yuanbao_refresh_ticket](/api/yuanbao_refresh_ticket)；刷新也失败时调用 [yuanbao_login](/api/yuanbao_login) 重新获取票据。
 - `token` 或 `user_id` 为空时直接返回参数错误。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。

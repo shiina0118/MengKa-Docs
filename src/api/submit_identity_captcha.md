@@ -18,7 +18,7 @@
   "action": "submit_identity_captcha",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "ticket": "TICKET_FROM_CAPTCHA",
     "randstr": "RANDSTR_FROM_CAPTCHA"
   }
@@ -31,7 +31,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在登录的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `ticket` | string | 是 | 腾讯验证完成后返回的 ticket |
 | `randstr` | string | 是 | 腾讯验证完成后返回的 randstr |
 

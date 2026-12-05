@@ -26,7 +26,7 @@ Meng Ka 通过 WebSocket 调用插件 API 并接收事件。插件可以使用�
 正向 WS 需要独立的监听端口；反向 WS 需要 WebSocket 地址和重连间隔。
 
 ::: tip 节点范围
-插件只能接收绑定节点的事件，也只能操作该节点下的 Bot。`self_id` 指向其他节点时，API 会失败。带 `self_id` 的 API 必须同时传入非负整数 `protocol_id`（允许为 `0`）。
+插件只能接收绑定节点的事件，也只能操作该节点下的 Bot。`self_id` 指向其他节点时，API 会失败。带 `self_id` 的 API 必须同时传入 `platform`（`android` 或 `pc`），由两者共同定位账号。
 :::
 
 ## 正向 WebSocket 流程
@@ -61,7 +61,7 @@ Meng Ka 通过 WebSocket 调用插件 API 并接收事件。插件可以使用�
   "action": "get_group_list",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```

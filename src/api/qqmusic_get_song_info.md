@@ -2,7 +2,7 @@
 
 使用已保存的 QQ 音乐登录票据，按歌曲 MID 或数字 ID 查询单曲信息（歌曲名、歌手、专辑、时长、音质文件、付费标记、歌曲资料等）。
 
-一次查询一首歌。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 Android 账号。
+一次查询一首歌。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 `android` 平台账号。
 
 ## 调用
 
@@ -15,7 +15,7 @@
   "action": "qqmusic_get_song_info",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "musickey": "MUSICKEY",
     "song_mid": "0039MnYb0qxYhV"
   }
@@ -27,7 +27,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号，须与票据所属账号一致 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `musickey` | string | 是 | - | 最近一次登录或刷新返回的 `musickey` |
 | `song_mid` | string | 否 | - | 歌曲 MID，可从 [qqmusic_search_song](/api/qqmusic_search_song) 的 `body.item_song[].mid` 获取 |
 | `song_id` | number | 否 | - | 歌曲数字 ID，可从搜索结果 `body.item_song[].id` 获取 |
@@ -113,6 +113,6 @@ https://y.gtimg.cn/music/photo_new/T002R500x500M000000MkMni19ClKG.jpg
 - 歌曲不存在时，`error` 中包含服务端返回码（如 `req_code=400`），`data` 不会返回。
 - 票据无效或已过期时，`error` 中包含「票据无效或已过期」，此时需调用 [qqmusic_login](/api/qqmusic_login) 重新获取票据。
 - 请求失败时，`error` 中说明原因，可稍后重试。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。
 
 `musickey` 是账号凭据，请勿写入日志或转发给不可信方。

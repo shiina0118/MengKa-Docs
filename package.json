@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vitepress dev src",
     "build": "vitepress build src",
-    "preview": "vitepress preview src"
+    "preview": "vitepress preview src",
+    "test": "node --test scripts/check-docs.mjs"
   },
   "devDependencies": {
     "vitepress": "2.0.0-alpha.20"

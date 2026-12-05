@@ -12,7 +12,7 @@
   "action": "get_friend_voice_url",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "file_id": "FILE_ID"
   }
 }
@@ -24,7 +24,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 接收该消息的在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `file_id` | string | 是 | 收到的好友语音段中的 `file_id` |
 
 群语音请使用 [`get_group_voice_url`](/api/get_group_voice_url)。

@@ -12,7 +12,7 @@
   "action": "qmate_accept_invite",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "qmate_type": 1
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号协议 ID，与 self_id 共同定位实例；允许为 0 |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `user_id` | number | 是 | 邀请方 QQ 号；self_id 应为接受邀请的 Bot，双方不能颠倒 |
 | `qmate_type` | number | 否 | 默认 1，必须与收到的邀请一致；正 int32 整数 |
 

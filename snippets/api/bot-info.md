@@ -4,7 +4,8 @@
 | --- | --- | --- |
 | `self_id` | number | Bot QQ 号 |
 | `nt` | number | 登录模式：`1` 为 NT，`0` 为 WT；登录时使用对应模式的 API |
-| `protocol` | [BotProtocol](#bot-protocol) | 账号使用的协议 |
+| `platform` | string | 账号平台：`android` 或 `pc` |
+| `protocol` | string | 账号当前使用的协议：`qq_phone`、`qq_pad` 或 `linux`，必属于 `platform` |
 | `device` | [BotDevice](#bot-device) | 账号使用的设备配置 |
 | `nickname` | string | 昵称 |
 | `status` | number | `0` 离线、`1` 在线、`2` 登录中 |
@@ -17,14 +18,7 @@
 | `sent` | number | 发送的消息数量 |
 | `extra_info` | string | 运行状态附加说明，可能为空字符串 |
 
-### protocol（BotProtocol） {#bot-protocol}
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `id` | number | 协议 ID，对应请求参数 `protocol_id` |
-| `platform` | string | 所属平台：`Android` 或 `PC` |
-| `type` | string | 平台类型，如 `Phone`、`Pad`、`Linux` |
-| `version` | string | 协议版本 |
+`self_id` 与 `platform` 共同确定账号；`protocol` 是账号属性，不参与定位。协议取值见 [`get_protocol_list`](/api/get_protocol_list)。
 
 ### device（BotDevice） {#bot-device}
 

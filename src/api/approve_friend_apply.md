@@ -1,6 +1,6 @@
 # approve_friend_apply
 
-同意普通好友申请。申请上下文可来自 [好友申请事件](/events/friend_apply)，也可来自 [查询好友申请](/api/get_friend_system_notifications) 返回的待处理记录。请保存上下文，并使用同一账号实例调用本接口。
+同意普通好友申请。申请上下文可来自 [好友申请事件](/events/friend_apply)，也可来自 [查询好友申请](/api/get_friend_system_notifications) 返回的待处理记录。请保存上下文，并使用同一账号调用本接口。
 
 ## 调用
 
@@ -12,7 +12,7 @@
   "action": "approve_friend_apply",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "request_id": "9007199254740993",
     "msg_type": 1,
@@ -32,7 +32,8 @@
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
-| `self_id`、`protocol_id` | number | 必填，使用事件中的账号标识，或查询申请时使用的账号标识；Bot 必须在线，`protocol_id` 允许为 `0` |
+| `self_id` | number | 必填，使用事件中的账号标识，或查询申请时使用的账号标识；Bot 必须在线 |
+| `platform` | string | 必填，账号平台：`android` 或 `pc`，与 `self_id` 共同定位账号 |
 | `user_id` | number | 必填，使用申请记录中的申请者 QQ 号 |
 | `request_id` | string | 必填，原样传入申请记录中的序号字符串，不能转成 JavaScript Number |
 | `msg_type`、`request_type` | number | 必填，使用申请记录同名字段；当前仅支持均为 `1` 的普通好友申请 |

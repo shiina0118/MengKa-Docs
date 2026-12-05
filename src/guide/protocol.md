@@ -11,7 +11,7 @@
   "action": "get_group_list",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -22,6 +22,17 @@
 | `id` | string | 请求标识；需要响应时必须提供，省略时 Meng Ka 不回复 |
 | `action` | string | API 名称 |
 | `params` | object | API 参数对象，字段见各 API 页面的“参数” |
+
+### 账号标识
+
+账号由 `self_id` 与 `platform` 共同确定：
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `self_id` | number | Bot 的 QQ 号 |
+| `platform` | string | 账号平台：`android` 或 `pc` |
+
+同一 QQ 可以在 `android` 和 `pc` 平台各有一个账号，因此调用账号相关 API 时必须同时传入这两个字段。`protocol` 是账号属性，取值 `qq_phone`、`qq_pad` 或 `linux`，只在添加、编辑账号时选择；`android` 平台支持 `qq_phone`、`qq_pad`，`pc` 平台只支持 `linux`。协议取值见 [`get_protocol_list`](/api/get_protocol_list)。
 
 ## 请求大小限制
 
@@ -114,7 +125,8 @@ Base64 音频必须连同请求字段一起计算；3 MiB 的原始音频编码�
   "type": "event",
   "data": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
+    "protocol": "qq_phone",
     "post_type": "group_message"
   }
 }
@@ -132,9 +144,12 @@ Base64 音频必须连同请求字段一起计算；3 MiB 的原始音频编码�
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 接收事件的 Bot QQ 号 |
-| `protocol_id` | number | 接收事件的账号协议 ID，允许为 `0`；与 `self_id` 一起定位账号实例 |
+| `platform` | string | 接收事件的账号平台：`android` 或 `pc` |
+| `protocol` | string | 接收事件的账号当前协议：`qq_phone`、`qq_pad` 或 `linux` |
 | `post_type` | string | 事件大类，取值见[事件概述](/events/#公共字段) |
 | …… | | 其他字段随事件类型而定 |
+
+`self_id + platform` 定位账号；`protocol` 是该账号当前使用的协议，回复消息或调用其他账号 API 时使用事件中的 `self_id` 和 `platform` 即可。
 
 ## 心跳
 
@@ -143,11 +158,11 @@ Base64 音频必须连同请求字段一起计算；3 MiB 的原始音频编码�
 ## API 作用域
 
 账号管理和登录类 API 可以操作绑定节点下的离线或登录中账号。其余 Bot API
-需要通过 `self_id` 指定在线 Bot。带 `self_id` 的请求必须同时传入 `protocol_id`。
+需要通过 `self_id` 和 `platform` 指定在线 Bot。
 调用时必须满足：
 
 - Bot 属于插件服务绑定的节点。
-- 需要 `self_id` 的 API 传入有效账号，以及对应的 非负整数 `protocol_id`（允许为 `0`）。
+- 需要 `self_id` 的 API 传入有效账号，以及对应的 `platform`（`android` 或 `pc`）。
 - 非账号管理和登录类 API 对应的 Bot 当前在线。
 
 不满足条件时会收到 `ok: false` 的 `action_result`。

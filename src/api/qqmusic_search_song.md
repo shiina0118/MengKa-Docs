@@ -2,7 +2,7 @@
 
 使用已保存的 QQ 音乐登录票据，按关键词搜索 QQ 音乐（单曲、歌手、专辑、歌单、MV）。
 
-只能使用 Bot 账号自己搜索。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 Android 账号。
+只能使用 Bot 账号自己搜索。票据来自 [qqmusic_login](/api/qqmusic_login) 或 [qqmusic_refresh_ticket](/api/qqmusic_refresh_ticket) 的返回值，本接口不会保存票据。目前仅支持 `android` 平台账号。
 
 ## 调用
 
@@ -15,7 +15,7 @@
   "action": "qqmusic_search_song",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "musickey": "MUSICKEY",
     "query": "周杰伦",
     "search_type": 0,
@@ -30,7 +30,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号，须与票据所属账号一致 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `musickey` | string | 是 | - | 最近一次登录或刷新返回的 `musickey` |
 | `query` | string | 是 | - | 搜索关键词，不能为空 |
 | `search_type` | number | 否 | `0` | 搜索类型：`0` 单曲、`1` 歌手、`2` 专辑、`3` 歌单、`4` MV |
@@ -104,6 +104,6 @@
 - `musickey` 为空时直接返回参数错误。
 - 票据无效或已过期时，`error` 中包含「票据无效或已过期」，此时需调用 [qqmusic_login](/api/qqmusic_login) 重新获取票据。
 - 请求失败或服务返回错误时，`error` 中说明原因，可稍后重试。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。
 
 `musickey` 是账号凭据，请勿写入日志或转发给不可信方。

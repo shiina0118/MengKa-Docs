@@ -16,7 +16,7 @@
   "action": "ntlogin_get_security_verify_qr",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0
+    "platform": "android"
   }
 }
 ```
@@ -27,7 +27,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在等待安全验证的 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 
@@ -42,6 +42,6 @@
 }
 ```
 
-将 `qr_url` 渲染成二维码，并保留 `guarantee_token` 用于查询状态。PC 账号的 `qr_url` 是服务端返回的设备验证链接原文，Android 账号是包装后的扫码结果页链接，两者都直接渲染即可。二维码有效期单位为秒。
+将 `qr_url` 渲染成二维码，并保留 `guarantee_token` 用于查询状态。`pc` 平台账号的 `qr_url` 是服务端返回的设备验证链接原文，`android` 平台账号是包装后的扫码结果页链接，两者都直接渲染即可。二维码有效期单位为秒。
 
 完整流程见[Bot 登录流程](/guide/login-flow)。

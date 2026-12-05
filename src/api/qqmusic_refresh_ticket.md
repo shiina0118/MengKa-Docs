@@ -1,6 +1,6 @@
 # qqmusic_refresh_ticket
 
-使用之前保存的 QQ 音乐登录票据刷新票据，返回新的票据和 Cookie。目前仅支持 Android 账号。
+使用之前保存的 QQ 音乐登录票据刷新票据，返回新的票据和 Cookie。目前仅支持 `android` 平台账号。
 
 票据来自 [qqmusic_login](/api/qqmusic_login) 或上一次刷新的返回值。刷新成功后，请用本次返回值覆盖保存的票据，下次刷新时传入最新值。
 
@@ -15,7 +15,7 @@
   "action": "qqmusic_refresh_ticket",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "musickey": "MUSICKEY",
     "refresh_key": "REFRESH_KEY",
     "openid": "OPENID",
@@ -29,7 +29,7 @@
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
 | `self_id` | number | 是 | - | 在线 Bot QQ 号，须与票据所属账号一致 |
-| `protocol_id` | number | 是 | - | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | - | 账号平台：`android` / `pc` |
 | `musickey` | string | 是 | - | 最近一次登录或刷新返回的 `musickey` |
 | `refresh_key` | string | 是 | - | 最近一次登录或刷新返回的 `refresh_key` |
 | `openid` | string | 否 | - | 最近一次返回的 `openid` |
@@ -78,6 +78,6 @@
 
 - 票据无效或已过期时，`error` 为 `刷新QQ音乐登录票据失败: 票据无效或已过期`，此时需调用 [qqmusic_login](/api/qqmusic_login) 重新获取票据。
 - `musickey` 或 `refresh_key` 为空时直接返回参数错误。
-- Bot 不在线或不是 Android 账号时返回失败结果，`error` 中说明原因。
+- Bot 不在线或不是 `android` 平台账号时返回失败结果，`error` 中说明原因。
 
 返回的凭据可直接登录该账号的 QQ 音乐，请勿写入日志或转发给不可信方。

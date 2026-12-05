@@ -11,7 +11,7 @@ WT 账号正在等待滑块或身份验证等其他步骤时，也返回 `ok: fa
   "type": "action",
   "id": "1",
   "action": "wtlogin_get_security_verify_methods",
-  "params": { "self_id": 123456789, "protocol_id": 0 }
+  "params": { "self_id": 123456789, "platform": "android" }
 }
 ```
 
@@ -20,7 +20,7 @@ WT 账号正在等待滑块或身份验证等其他步骤时，也返回 `ok: fa
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 正在等待 WT 短信验证的账号 QQ 号 |
-| `protocol_id` | number | 是 | 与 `self_id` 共同定位账号，允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 ## 返回值
 

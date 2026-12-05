@@ -12,7 +12,7 @@
   "action": "qqpet_set_c2c_pet_info",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "field_1": {
         "action_type": 1,
@@ -34,7 +34,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 否 | 本次操作的参数，默认 `{}` |
 
 ### request（Request） {#request}

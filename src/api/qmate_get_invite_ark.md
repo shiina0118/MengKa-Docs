@@ -12,7 +12,7 @@
   "action": "qmate_get_invite_ark",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "user_id": 234567890,
     "qmate_type": 1
   }
@@ -25,7 +25,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `user_id` | number | 是 | 目标好友 QQ 号，必须大于 `0`，不接受 UID |
 | `qmate_type` | number | 否 | 精灵类型，默认 `1`；取值为 `1` 至 `2147483647` 的整数，具体类型是否可用由服务端决定 |
 
@@ -53,7 +53,7 @@
 if (result.ok && result.data.success) {
   const params = {
     self_id: 123456789,
-    protocol_id: 0,
+    platform: 'android',
     user_id: 234567890,
     message: [{ type: "ark", data: result.data.ark }]
   };
@@ -61,4 +61,4 @@ if (result.ok && result.data.success) {
 }
 ```
 
-本接口只获取邀请卡片，不会自动发送。卡片发送成功后，使用相同的 `self_id`、`protocol_id`、`user_id` 和 `qmate_type` 调用 [`qmate_confirm_invite`](/api/qmate_confirm_invite) 确认发起邀请，再等待好友接受。发送失败时不要调用确认接口。接受方可使用 [`qmate_accept_invite`](/api/qmate_accept_invite)，获取或发送卡片不等于完成合养。
+本接口只获取邀请卡片，不会自动发送。卡片发送成功后，使用相同的 `self_id`、`platform`、`user_id` 和 `qmate_type` 调用 [`qmate_confirm_invite`](/api/qmate_confirm_invite) 确认发起邀请，再等待好友接受。发送失败时不要调用确认接口。接受方可使用 [`qmate_accept_invite`](/api/qmate_accept_invite)，获取或发送卡片不等于完成合养。

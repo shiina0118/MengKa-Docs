@@ -25,7 +25,7 @@
   "action": "qqpet_use_props",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "pet_id": "PET_ID",
       "story_id": "STORY_ID",
@@ -48,7 +48,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 是 | 本次消耗的宠物、活动及道具 |
 | `transport` | string | 否 | 默认 `oidb`，仅支持该值 |
 
@@ -105,5 +105,5 @@
 ## 错误处理
 
 - 缺少宠物、活动、流水标识或道具列表，ID/数量非法，类别不一致或道具 ID 重复时，会报参数错误，不发送使用操作。
-- 账号离线、非 Android 账号、活动已结束、库存不足或达到使用限制时，调用可能失败；先刷新活动与库存，不要循环提交。
+- 账号离线、非 `android` 平台账号、活动已结束、库存不足或达到使用限制时，调用可能失败；先刷新活动与库存，不要循环提交。
 - 错误或超时不会触发自动购买、自动切换调用方式或自动重试。再次操作前应核对状态，避免重复消耗。

@@ -10,7 +10,7 @@
   "type": "action",
   "id": "friend-requests-1",
   "action": "get_friend_system_notifications",
-  "params": { "self_id": 123456789, "protocol_id": 0 }
+  "params": { "self_id": 123456789, "platform": "android" }
 }
 ```
 
@@ -20,7 +20,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 
 目标账号必须属于当前插件节点。无需传入分页参数，本接口不支持指定页码或游标。
 
@@ -54,7 +54,7 @@
 
 每个动作包含 `name`、`type` 和 `action_info`，含义见 [好友申请事件](/events/friend_apply#事件内容)。`action_info` 是需要原样回传的标准 Base64 字符串，可能为空字符串。
 
-查询记录始终包含上表字段。与事件不同，`user_uid`、`comment` 为空时不会省略，`request_sub_type` 为 `0` 时也不会省略。记录中不包含 `self_id`、`protocol_id`，处理时请使用本次查询的账号标识。
+查询记录始终包含上表字段。与事件不同，`user_uid`、`comment` 为空时不会省略，`request_sub_type` 为 `0` 时也不会省略。记录中不包含 `self_id`、`platform`，处理时请使用本次查询的账号标识。
 
 ## 处理申请
 

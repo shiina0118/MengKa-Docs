@@ -16,7 +16,7 @@
   "action": "qqpet_snatch_coin_bag",
   "params": {
     "self_id": 123456789,
-    "protocol_id": 0,
+    "platform": "android",
     "request": {
       "pet_id": "MY_PET_ID",
       "coinbag_id": "COINBAG_ID"
@@ -31,7 +31,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
-| `protocol_id` | number | 是 | 目标账号的协议 ID，与 `self_id` 共同定位实例；允许为 `0` |
+| `platform` | string | 是 | 账号平台：`android` / `pc` |
 | `request` | [Request](#request) | 是 | 本次操作的业务参数 |
 
 ### request（Request） {#request}
