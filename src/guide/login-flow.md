@@ -45,7 +45,7 @@
 { "self_id": 123456789, "platform": "android", "protocol": "qq_phone", "password": "YOUR_ACCOUNT_PASSWORD", "device": "sm-s741n", "nt": 1 }
 ```
 
-`device` 必填，取 [`get_device_profile_list`](/api/get_device_profile_list) 返回的 `device`。设备由服务端内置，没有创建或编辑设备的接口：`android` 账号只能选择 `android` 设备（`sm-s741n`、`sm-s942u`、`sm-s948u`），`pc` 账号只能选择 `pc` 设备（`rainyun-vfpcn1dd`）。设备不存在、与平台不匹配或省略时，添加账号会失败。
+`device` 必填，取 [`get_device_profile_list`](/api/get_device_profile_list) 返回的 `device`。设备由服务端内置，没有创建或编辑设备的接口：`android` 账号只能选择 `android` 设备（`sm-s741n`、`sm-a276k`、`sm-s942n`、`sm-s947n`、`sm-s948b`），`pc` 账号只能选择 `pc` 设备（`rainyun-vfpcn1dd`）。设备不存在、与平台不匹配或省略时，添加账号会失败。
 
 ## 发起登录
 

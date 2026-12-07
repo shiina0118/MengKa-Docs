@@ -19,13 +19,13 @@
 
 ## 返回值
 
-当前固定返回 3 条内置协议，全部启用：
+当前固定返回 3 条内置协议：
 
 ```json
 [
-  { "id": "qq_phone", "platform": "android", "type": "Phone", "ver": "9.3.80", "state": true },
-  { "id": "qq_pad", "platform": "android", "type": "Pad", "ver": "9.3.80", "state": true },
-  { "id": "linux", "platform": "pc", "type": "Linux", "ver": "3.2.36", "state": true }
+  { "id": "qq_phone", "platform": "android", "ver": "9.3.80" },
+  { "id": "qq_pad", "platform": "android", "ver": "9.3.80" },
+  { "id": "linux", "platform": "pc", "ver": "3.2.36" }
 ]
 ```
 
@@ -33,8 +33,6 @@
 | --- | --- | --- |
 | `id` | string | 协议 ID，作为添加、编辑账号时的 `protocol` |
 | `platform` | string | 协议所属平台：`android` 或 `pc` |
-| `type` | string | 客户端类型，如 `Phone`、`Pad`、`Linux` |
 | `ver` | string | 协议版本 |
-| `state` | boolean | 是否启用；关闭后不能用于添加、编辑或登录账号 |
 
 `android` 平台支持 `qq_phone` 与 `qq_pad`；`pc` 平台只有 `linux`。协议 ID 是字符串，直接使用上表中的 `id`。

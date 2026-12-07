@@ -28,7 +28,7 @@
 }
 ```
 
-以上示例添加一个 `android` 平台、使用 `qq_phone` 协议的 NT 账号，设备取内置的 `sm-s741n`；`android` 平台也可选 `sm-s942u` 或 `sm-s948u`。添加 WT 账号时将 `nt` 改为 `0`，之后使用 `wtlogin_*` 登录接口。添加 `pc` 平台账号时，将 `platform` 改为 `"pc"`、`protocol` 改为 `"linux"`，`device` 改为 `rainyun-vfpcn1dd`。设备目录见 [`get_device_profile_list`](/api/get_device_profile_list)。
+以上示例添加一个 `android` 平台、使用 `qq_phone` 协议的 NT 账号，设备取内置的 `sm-s741n`；`android` 平台也可选 `sm-a276k`、`sm-s942n`、`sm-s947n` 或 `sm-s948b`。添加 WT 账号时将 `nt` 改为 `0`，之后使用 `wtlogin_*` 登录接口。添加 `pc` 平台账号时，将 `platform` 改为 `"pc"`、`protocol` 改为 `"linux"`，`device` 改为 `rainyun-vfpcn1dd`。设备目录见 [`get_device_profile_list`](/api/get_device_profile_list)。
 
 ## 参数
 

@@ -31,13 +31,15 @@
 | `brand` | string | 品牌 |
 | `model` | string | 型号 |
 
-当前固定返回 4 个内置设备：
+当前固定返回 6 个内置设备：
 
 ```json
 [
   { "device": "sm-s741n", "name": "Galaxy S26 FE", "platform": "android", "kind": "android-phone", "primary": true, "brand": "samsung", "model": "SM-S741N" },
-  { "device": "sm-s942u", "name": "Galaxy S26", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-S942U" },
-  { "device": "sm-s948u", "name": "Galaxy S26 Ultra", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-S948U" },
+  { "device": "sm-a276k", "name": "Galaxy A27", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-A276K" },
+  { "device": "sm-s942n", "name": "Galaxy S26", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-S942N" },
+  { "device": "sm-s947n", "name": "Galaxy S26+", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-S947N" },
+  { "device": "sm-s948b", "name": "Galaxy S26 Ultra", "platform": "android", "kind": "android-phone", "primary": false, "brand": "samsung", "model": "SM-S948B" },
   { "device": "rainyun-vfpcn1dd", "name": "RainYun Debian 13 (QEMU)", "platform": "pc", "kind": "pc-linux", "primary": false, "brand": "RainYun", "model": "vfpCN1dd" }
 ]
 ```
