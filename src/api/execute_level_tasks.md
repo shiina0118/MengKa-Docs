@@ -62,4 +62,85 @@
 
 ## 返回值
 
-全部执行成功时 `data` 为 `null`。
+### 全部执行成功（`android`）
+
+全部任务执行成功时返回 `ok: true`，`data` 为 `null`：
+
+```json
+{
+  "type": "action_result",
+  "id": "1",
+  "ok": true,
+  "data": null
+}
+```
+
+### `pc` 平台跳过
+
+`platform` 为 `pc` 时不执行任务，返回 `ok: true`，`data` 中标记 `skipped: true`：
+
+```json
+{
+  "type": "action_result",
+  "id": "1",
+  "ok": true,
+  "data": {
+    "self_id": 123456789,
+    "platform": "pc",
+    "protocol": "linux",
+    "skipped": true,
+    "reason": "PC 平台暂时跳过此功能"
+  }
+}
+```
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `self_id` | number | 当前 Bot QQ 号 |
+| `platform` | string | 账号平台，此处为 `pc` |
+| `protocol` | string | 当前账号协议，此处为 `linux` |
+| `skipped` | boolean | 固定为 `true`，表示本次未执行业务请求 |
+| `reason` | string | 跳过原因 |
+
+### 失败响应
+
+请求校验失败或存在任务执行失败时返回 `ok: false`，不返回 `data`，`error` 为错误原因。
+
+**1. 参数 / 标题校验失败**（整批拒绝，不执行任何任务）：
+
+```json
+{
+  "type": "action_result",
+  "id": "1",
+  "ok": false,
+  "error": "不支持的等级任务: \"未知任务\""
+}
+```
+
+**2. 单个或多个任务执行失败**（每条失败格式为 `任务 "<标题>": <失败原因>`，多个任务失败时以换行符 `\n` 拼接）：
+
+```json
+{
+  "type": "action_result",
+  "id": "1",
+  "ok": false,
+  "error": "任务 \"每日登录QQ经典农场\": 请求超时，请稍后重试\n任务 \"看10秒漫剧\": 服务端请求失败，请查看服务端日志"
+}
+```
+
+**3. `去元宝体验技能` 触发安全验证（如滑块验证）**：
+
+登录或注册元宝触发官方安全验证（常见业务码 `57002` / `57004`）时，`error` 中会直接附带官方验证链接（优先使用服务端返回的 `safeVerifyUrl`，否则拼接为 `https://yuanbao.tencent.com/e/login?safeVerifyCode=...`）：
+
+```json
+{
+  "type": "action_result",
+  "id": "1",
+  "ok": false,
+  "error": "任务 \"去元宝体验技能\": 元宝联合登录需要官方安全验证（57002），请用手机打开完成后重试: https://yuanbao.tencent.com/e/login?safeVerifyCode=EXAMPLE_VERIFY_CODE"
+}
+```
+
+> 首次未注册账号在自动注册阶段触发时，前缀可能为 `元宝联合注册`。用手机打开 `error` 中的链接完成验证后，再单独重新提交 `去元宝体验技能` 即可。
+
+若执行期间触发账号功能受限或查询超限，响应会按[通用响应格式](/guide/protocol#api-响应)附带 `status`（`restricted` / `queries_beyond_limit`）与 `errCode`。
