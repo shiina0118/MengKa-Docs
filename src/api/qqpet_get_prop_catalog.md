@@ -27,7 +27,7 @@
       "app_id": "357",
       "pet_id": "PET_ID",
       "platform": "1",
-      "client_version": "9.3.80"
+      "client_version": "9.3.90"
     }
   }
 }
@@ -49,7 +49,7 @@
 | `app_id` | string | 是 | 正 uint64 十进制整数字符串；`"356"` 学习、`"357"` 打工 |
 | `pet_id` | string | 是 | 宠物 ID，不能为空，不能用 QQ 号代替 |
 | `platform` | string | 是 | 业务平台值，与账号的 `platform` 不同；`android` 平台账号使用 `"1"`，十进制整数字符串 |
-| `client_version` | string | 是 | 目标账号使用的 QQ 客户端版本，不能为空，例如 `"9.3.80"` |
+| `client_version` | string | 是 | 目标账号使用的 QQ 客户端版本，不能为空，例如 `"9.3.90"` |
 
 整数参数也接受 JSON 整数；64 位值建议始终传字符串，避免精度丢失。上述参数不自动补齐。
 

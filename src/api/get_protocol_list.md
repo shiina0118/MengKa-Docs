@@ -23,8 +23,8 @@
 
 ```json
 [
-  { "id": "qq_phone", "platform": "android", "ver": "9.3.80" },
-  { "id": "qq_pad", "platform": "android", "ver": "9.3.80" },
+  { "id": "qq_phone", "platform": "android", "ver": "9.3.90" },
+  { "id": "qq_pad", "platform": "android", "ver": "9.3.90" },
   { "id": "linux", "platform": "pc", "ver": "3.2.36" }
 ]
 ```
