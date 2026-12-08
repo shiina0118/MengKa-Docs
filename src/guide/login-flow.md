@@ -31,11 +31,13 @@
 
 ## 登录前检查
 
-调用 [`get_bot_list`](/api/get_bot_list)，找到 `self_id` 与 `platform` 都匹配的账号。如果它的 `status` 不为 `0`，先调用 [`offline_account`](/api/offline_account)：
+调用 [`get_bot_list`](/api/get_bot_list)，找到 `self_id` 与 `platform` 都匹配的账号。如果它的 `status` 不为 `0`，先调用 [`cancel_login`](/api/cancel_login)（或 [`offline_account`](/api/offline_account)）：
 
 ```json
 { "self_id": 123456789, "platform": "android" }
 ```
+
+在密码登录验证、身份验证或扫码登录过程中需要主动中止本次登录时，同样调用 [`cancel_login`](/api/cancel_login)。
 
 ## 添加账号
 

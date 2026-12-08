@@ -78,6 +78,7 @@ export default defineConfig({
                 { text: "获取设备目录", link: "/api/get_device_profile_list" },
                 { text: "检查登录缓存", link: "/api/check_cache" },
                 { text: "缓存登录", link: "/api/cache_login" },
+                { text: "取消登录", link: "/api/cancel_login" },
               ],
             },
             {
