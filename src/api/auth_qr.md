@@ -37,7 +37,7 @@
 
 ### 与扫码联动
 
-1. 调用 `scan_qr`，检查返回的 `code`，非 `0` 时先处理业务错误。
+1. 调用 `scan_qr`，检查返回的 `code` 与 `status`：`code` 非 `0` 时先处理业务错误；`status` 为 `2` 表示安全检查已拒绝本次扫码，直接展示 `tips` 并结束流程，不要继续等待目标端或调用 `auth_qr`。
 2. 展示 `tips`、`tip` 等安全提示。根据 `auto_login.show_switch` 决定是否展示自动登录选项，`auto_login.switch_state` 表示当前开关状态。
 3. 用户确认后，用同一账号、同一 `k` 和扫码返回的 `need_a1` 调用 `auth_qr`。展示了自动登录选项时可传入用户选择的 `skip_phone_confirm`；未展示时省略该参数。
 

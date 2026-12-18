@@ -285,7 +285,7 @@ NT 密码登录完成滑块、进入选择安全验证方式后，“其他方�
 { "self_id": 123456789, "platform": "android", "k": "QR_K" }
 ```
 
-扫码 `code=0` 后展示安全提示，根据 `auto_login` 展示自动登录选项。用户确认后，调用 [`auth_qr`](/api/auth_qr)，将本次扫码返回的 `need_a1` 原样传入。例如扫码返回 `need_a1=false` 时：
+扫码 `code=0` 后先检查 `status`：若 `status=2`，表示安全检查已拒绝本次扫码，目标端不会进入待确认状态，直接展示 `tips` 并停止本轮流程；`status` 为 `0` 或 `1` 时展示安全提示，并根据 `auto_login` 展示自动登录选项。用户确认后，调用 [`auth_qr`](/api/auth_qr)，将本次扫码返回的 `need_a1` 原样传入。例如扫码返回 `need_a1=false` 时：
 
 ```json
 { "self_id": 123456789, "platform": "android", "k": "QR_K", "need_a1": false }

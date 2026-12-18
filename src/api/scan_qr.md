@@ -59,14 +59,16 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `code` | number | 扫码业务错误码，`0` 表示成功；不表示提示文字颜色 |
+| `title` | string | 业务错误标题，非空时返回 |
 | `message` | string | 扫码业务错误信息，成功时可能为空 |
+| `jump_url` | string | 业务错误附带的跳转链接，非空时返回 |
 | `tips_color` | number | `tips` 的文字颜色，`0` 为默认颜色，`1` 为红色 |
-| `tips` | string | 安全提示文字，应独立于业务错误信息展示 |
+| `tips` | string | 安全提示或拒绝提示文字，应独立于业务错误信息展示 |
 | `need_sec_check` | boolean | 是否需要安全检查或确认 |
 | `tip` | string | 安全检查提示文字，可能为空 |
 | `need_a1` | boolean | 后续确认登录是否需要 A1 凭据，调用 `auth_qr` 时必须原样传入 |
 | `auto_login` | [AutoLogin](#auto-login) | 自动登录开关及提示信息 |
-| `status` | number | 安全检查结果，与业务错误码 `code` 分开处理 |
+| `status` | number | 安全检查结果，与业务错误码 `code` 分开处理：`0` 安全，可直接确认；`1` 存在风险提示，展示安全提示后仍可调用 `auth_qr` 确认；`2` 安全检查已拒绝本次扫码，目标端不会进入待确认状态，无需继续等待或调用 `auth_qr`（原因提示见 `tips`） |
 
 ### auto_login（AutoLogin） {#auto-login}
 
