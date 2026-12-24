@@ -333,6 +333,7 @@ export default defineConfig({
                 { text: "推送宠物喂食消息", link: "/api/qqpet_push_feed_msg" },
                 { text: "上报喂食红点", link: "/api/qqpet_report_feed_red_dot" },
                 { text: "领取宠物每日食物", link: "/api/qqpet_claim_daily_food" },
+                { text: "领取宠物打卡奖励", link: "/api/qqpet_claim_checkin_food" },
                 { text: "获取宠物行为反应", link: "/api/qqpet_get_reaction" },
                 { text: "获取宠物一键照料配置", link: "/api/qqpet_get_care_config" },
                 { text: "执行宠物一键照料", link: "/api/qqpet_do_care" },
