@@ -82,19 +82,19 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | number | 扩展数据，说明待补充 |
-| `field_2` | number | 扩展数据，说明待补充 |
-| `field_3` | number | 扩展数据，说明待补充 |
+| `field_1` | number | 心情补满目标上限 |
+| `field_2` | number | 体力补满目标上限（照料自己通常为 `100`，照料好友通常为 `80`） |
+| `field_3` | number | 清洁补满目标上限（照料自己通常为 `100`，照料好友通常为 `80`） |
 
 ### response.field_3（Field3） {#response-field-3}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | boolean | 扩展数据，说明待补充 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充 |
-| `field_4` | string | 扩展数据，说明待补充 |
-| `field_5` | string | 扩展数据，说明待补充 |
-| `field_6` | string | 扩展数据，说明待补充 |
-| `field_7` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_8` | string | 扩展数据，说明待补充；十进制整数字符串 |
+| `field_1` | boolean | 是否展示照料说明卡片 |
+| `field_2` | string | 卡片图标 URL |
+| `field_3` | string | 卡片主标题 |
+| `field_4` | string | 卡片副标题 |
+| `field_5` | string | 卡片正文说明 |
+| `field_6` | string | 确认按钮文案 |
+| `field_7` | string | 含义暂未明确；十进制整数字符串 |
+| `field_8` | string | 含义暂未明确；十进制整数字符串 |

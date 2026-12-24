@@ -51,15 +51,15 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `field_1` | number | 否 | 扩展数据，说明待补充 |
-| `field_2` | number | 否 | 扩展数据，说明待补充 |
-| `field_3` | string | 否 | 扩展数据，说明待补充 |
-| `field_4` | string | 否 | 扩展数据，说明待补充 |
-| `field_5` | string | 否 | 扩展数据，说明待补充 |
-| `field_6` | string | 否 | 扩展数据，说明待补充 |
-| `field_7` | string | 否 | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_8` | string | 否 | 扩展数据，说明待补充 |
-| `field_9` | boolean | 否 | 扩展数据，说明待补充 |
+| `field_1` | number | 否 | 经度 |
+| `field_2` | number | 否 | 纬度 |
+| `field_3` | string | 否 | 行政区划代码（`adcode`） |
+| `field_4` | string | 否 | 省份 |
+| `field_5` | string | 否 | 城市 |
+| `field_6` | string | 否 | 区县 |
+| `field_7` | string | 否 | 最近活跃时间；十进制整数字符串 |
+| `field_8` | string | 否 | 国家/地区 |
+| `field_9` | boolean | 否 | 是否直辖区域 |
 
 ## 返回值
 
@@ -75,73 +75,73 @@
 | `items` | [Item[]](#response-items) | 条目列表 |
 | `next_cursor` | string | 下一页游标 |
 | `has_more` | boolean | 是否还有下一页 |
-| `field_4` | number | 扩展数据，说明待补充 |
-| `field_5` | [Item](#response-items) | 扩展数据，说明待补充 |
-| `field_6` | [Item](#response-items) | 扩展数据，说明待补充 |
-| `field_7` | [Field7](#response-field-7) | 扩展数据，说明待补充 |
-| `field_8` | [Lbs](#request-lbs) | 扩展数据，说明待补充 |
-| `field_9` | boolean | 扩展数据，说明待补充 |
+| `field_4` | number | 当前账号在当前榜单/目录中的排名 |
+| `field_5` | [Item](#response-items) | 当前账号自身的条目数据 |
+| `field_6` | [Item](#response-items) | 扩展条目，含义暂未明确 |
+| `field_7` | [Lbs](#request-lbs) | 当前账号保存的位置信息 |
+| `field_8` | [Lbs](#request-lbs) | 当前实时位置信息 |
+| `field_9` | boolean | 是否展示位置已变更提示 |
 
 ### response.items[]（Item） {#response-items}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | [Field1](#response-items-field-1) | 扩展数据，说明待补充 |
-| `field_2` | [Field2](#response-items-field-2) | 扩展数据，说明待补充 |
-| `field_3` | number | 扩展数据，说明待补充 |
+| `field_1` | [Field1](#response-items-field-1) | 宠物基础资料 |
+| `field_2` | [Field2](#response-items-field-2) | 好友用户资料 |
+| `field_3` | number | 宠物外出/雇佣状态码 |
 | `field_4` | [Field4](#response-items-field-4) | 宠物展示数值（心情、体力、清洁等；用于判断好友宠物是否可照顾） |
-| `field_5` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_6` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_7` | string | 扩展数据，说明待补充 |
-| `field_8` | boolean | 扩展数据，说明待补充 |
-| `field_9` | string[] | 扩展数据，说明待补充 |
+| `field_5` | string | 含义暂未明确；十进制整数字符串 |
+| `field_6` | string | 含义暂未明确；十进制整数字符串 |
+| `field_7` | string | 宠物状态描述文案（如 `出门中`） |
+| `field_8` | boolean | 是否为陌生人 |
+| `field_9` | string[] | 推荐理由文案列表 |
 | `spark_brief` | [SparkBrief](#response-items-spark-brief) | 好友与当前账号的火花摘要 |
-| `field_11` | number | 扩展数据，说明待补充 |
-| `field_12` | [Field12](#response-items-field-12) | 扩展数据，说明待补充 |
-| `field_13` | [Field13](#response-items-field-13) | 扩展数据，说明待补充 |
-| `field_14` | [Field14](#response-items-field-14) | 扩展数据，说明待补充 |
-| `field_15` | number | 扩展数据，说明待补充 |
-| `field_16` | [Field12](#response-items-field-12) | 扩展数据，说明待补充 |
-| `field_17` | string | 扩展数据，说明待补充；十进制整数字符串 |
+| `field_11` | number | 当前条目排名 |
+| `field_12` | [Field12](#response-items-field-12) | 排行标签列表 |
+| `field_13` | [Field13](#response-items-field-13) | 宠物职业描述信息 |
+| `field_14` | [Field14](#response-items-field-14) | 宠物战力信息 |
+| `field_15` | number | 含义暂未明确 |
+| `field_16` | [Field12](#response-items-field-12) | 扩展标签列表，含义暂未明确 |
+| `field_17` | string | 含义暂未明确；十进制整数字符串 |
 | `is_sick` | boolean | 宠物是否生病中；生病中时列表显示“生病中”，不展示可照顾图标 |
 | `score` | string | 排行/互动分值；十进制整数字符串 |
-| `field_20` | string | 扩展数据，说明待补充 |
+| `field_20` | string | 含义暂未明确 |
 | `coin_bag` | [CoinBag](#response-items-coin-bag) | 好友待领福袋信息；有福袋时列表优先展示福袋图标，未返回时省略 |
-| `field_22` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_23` | string | 扩展数据，说明待补充 |
+| `field_22` | string | 含义暂未明确；十进制整数字符串 |
+| `field_23` | string | 含义暂未明确 |
 
 ### response.items[].field_1（Field1） {#response-items-field-1}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充 |
-| `field_4` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_5` | string | 扩展数据，说明待补充 |
-| `field_6` | number | 扩展数据，说明待补充 |
-| `field_7` | string | 扩展数据，说明待补充 |
-| `field_8` | string | 扩展数据，说明待补充 |
-| `field_9` | string | 扩展数据，说明待补充 |
-| `field_10` | number | 扩展数据，说明待补充 |
-| `field_11` | string | 扩展数据，说明待补充 |
-| `field_12` | object | 扩展数据，含义暂未明确 |
-| `field_13` | object | 扩展数据，含义暂未明确 |
-| `field_14` | object | 扩展数据，含义暂未明确 |
-| `field_15` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_16` | object | 扩展数据，含义暂未明确 |
-| `field_17` | object | 扩展数据，含义暂未明确 |
-| `field_18` | string | 扩展数据，说明待补充 |
-| `field_50` | boolean | 扩展数据，说明待补充 |
+| `field_1` | string | 宠物昵称 |
+| `field_2` | string | 含义暂未明确 |
+| `field_3` | string | 宠物头像 URL |
+| `field_4` | string | 含义暂未明确；十进制整数字符串 |
+| `field_5` | string | 含义暂未明确 |
+| `field_6` | number | 宠物性别枚举值 |
+| `field_7` | string | 含义暂未明确 |
+| `field_8` | string | 宠物 ID（调用 [qqpet_do_care](./qqpet_do_care.md) 等接口时传入此值） |
+| `field_9` | string | 含义暂未明确 |
+| `field_10` | number | 宠物物种枚举值 |
+| `field_11` | string | 含义暂未明确 |
+| `field_12` | object | 语音信息 |
+| `field_13` | object | 宠物等级信息 |
+| `field_14` | object | 佩戴勋章信息 |
+| `field_15` | string | 含义暂未明确；十进制整数字符串 |
+| `field_16` | object | 性格详情信息 |
+| `field_17` | object | 当前装备的职业信息 |
+| `field_18` | string | 含义暂未明确 |
+| `field_50` | boolean | 含义暂未明确 |
 
 ### response.items[].field_2（Field2） {#response-items-field-2}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充 |
-| `field_4` | string | 扩展数据，说明待补充；十进制整数字符串 |
+| `field_1` | string | 好友 QQ 号；十进制整数字符串 |
+| `field_2` | string | 好友昵称 |
+| `field_3` | string | 好友头像 URL |
+| `field_4` | string | 含义暂未明确；十进制整数字符串 |
 
 ### response.items[].field_4（Field4） {#response-items-field-4}
 
@@ -185,49 +185,35 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `spark_status` | number | 火花状态：`0` 已点亮，`1` 待重燃，`2` 未点亮；其他值暂未知 |
-| `field_2` | number | 扩展数据，说明待补充 |
-| `field_3` | boolean | 扩展数据，说明待补充 |
-| `field_4` | string | 扩展数据，说明待补充 |
-| `field_5` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_6` | number | 扩展数据，说明待补充 |
-| `field_7` | object | 扩展数据，含义暂未明确 |
-| `field_8` | number | 扩展数据，说明待补充 |
-| `field_9` | boolean | 扩展数据，说明待补充 |
-| `field_10` | boolean | 扩展数据，说明待补充 |
+| `spark_status` | number | 火花状态：`0` 已点亮，`1` 待重燃，`2` 未点亮，`3` 点亮中；其他值暂未知 |
+| `field_2` | number | 含义暂未明确 |
+| `field_3` | boolean | 含义暂未明确 |
+| `field_4` | string | 含义暂未明确 |
+| `field_5` | string | 含义暂未明确；十进制整数字符串 |
+| `field_6` | number | 含义暂未明确 |
+| `field_7` | object | 火花等级信息（包含火花图标 URL 等） |
+| `field_8` | number | 含义暂未明确 |
+| `field_9` | boolean | 互动引导标记（`field_9 === true && field_10 === false` 时提示引导点赞） |
+| `field_10` | boolean | 是否已完成对应互动引导 |
 
 ### response.items[].field_12（Field12） {#response-items-field-12}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | object[] | 扩展数据，含义暂未明确 |
+| `field_1` | object[] | 标签项列表（每项包含文案、是否加粗、文字色与背景色） |
 
 ### response.items[].field_13（Field13） {#response-items-field-13}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_2` | string | 扩展数据，说明待补充 |
+| `field_1` | string | 职业相关 ID；十进制整数字符串 |
+| `field_2` | string | 职业描述文案 |
 
 ### response.items[].field_14（Field14） {#response-items-field-14}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | object | 扩展数据，含义暂未明确 |
-| `field_2` | object | 扩展数据，含义暂未明确 |
-| `field_3` | number | 扩展数据，说明待补充 |
-| `field_4` | number | 扩展数据，说明待补充 |
-
-### response.field_7（Field7） {#response-field-7}
-
-| 字段 | 类型 | 说明 |
-| --- | --- | --- |
-| `field_1` | number | 扩展数据，说明待补充 |
-| `field_2` | number | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充 |
-| `field_4` | string | 扩展数据，说明待补充 |
-| `field_5` | string | 扩展数据，说明待补充 |
-| `field_6` | string | 扩展数据，说明待补充 |
-| `field_7` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `field_8` | string | 扩展数据，说明待补充 |
-| `field_9` | boolean | 扩展数据，说明待补充 |
+| `field_1` | object | 关联用户信息 |
+| `field_2` | object | 宠物资质详情 |
+| `field_3` | number | 主属性类型：`1` 智力、`2` 力量、`3` 魅力、`10` 综合 |
+| `field_4` | number | 战力数值 |
