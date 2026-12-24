@@ -2,8 +2,9 @@
 
 上报宠物事件。仅支持 `android` 账号。
 
-如需执行“摸一摸好友宠物”，请使用语义化接口
-[qqpet_touch_friend_pet](/api/qqpet_touch_friend_pet)，无需自行填写行为事件字段。
+如需执行“摸一摸好友宠物”或“上报福袋分享翻倍”，请优先使用语义化接口
+[qqpet_touch_friend_pet](/api/qqpet_touch_friend_pet) 或
+[qqpet_report_coin_bag_share](/api/qqpet_report_coin_bag_share)，无需自行填写行为事件字段。
 
 本接口保留原始事件参数，部分 `field_*` 的业务含义尚未确认。除非已经掌握对应事件的完整参数，否则请优先使用具体的语义化接口。
 
@@ -78,3 +79,5 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `field_1` | string[] | 扩展结果，说明待补充 |
+| `field_2` | object[] | 扩展数值映射列表（每项包含 `key` 和 `value`），服务端未下发时省略 |
+| `add_coin` | number | 本次事件新增的金币数（如福袋分享翻倍奖励）；无新增或服务端未下发时省略 |

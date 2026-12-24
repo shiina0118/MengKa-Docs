@@ -59,6 +59,7 @@
 | --- | --- | --- |
 | `exists` | boolean | 福袋是否存在；为 `false` 时不要继续领取 |
 | `detail` | [CoinBagDetail](#detail) | 福袋详情，服务端未下发时省略 |
+| `share_button_status` | number | 「分享金币翻倍」按钮状态：`0`（或省略）不展示，`1` 已领取过分享翻倍，`2` 可分享翻倍 |
 
 ### detail（CoinBagDetail） {#detail}
 
@@ -121,6 +122,7 @@
 2. 读取 `msg_type = 14` 项的 `coin_bag`。没有该项、ID 为空或已经过期时，本次没有可用福袋。
 3. 使用福袋 ID 调用本接口查看详情；已领取、已收走或过期时不要再次领取。
 4. 调用 [qqpet_snatch_coin_bag](./qqpet_snatch_coin_bag.md) 领取，以服务端返回结果为准。
+5. 领取后若再次查询的 `share_button_status === 2`，可按需获取分享卡片（`detail.coin_bag.left_times > 0` 时调用 [qqpet_get_coin_bag_template_ark](./qqpet_get_coin_bag_template_ark.md)，否则调用 [qqpet_get_coin_bag_random_share_ark](./qqpet_get_coin_bag_random_share_ark.md)），再调用 [qqpet_report_coin_bag_share](./qqpet_report_coin_bag_share.md) 上报分享以领取翻倍金币。
 
 ## 使用说明
 

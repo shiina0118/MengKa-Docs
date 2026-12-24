@@ -347,6 +347,9 @@ export default defineConfig({
               items: [
                 { text: "查询宠物福袋详情", link: "/api/qqpet_get_coin_bag_detail" },
                 { text: "领取宠物福袋金币", link: "/api/qqpet_snatch_coin_bag" },
+                { text: "获取宠物福袋分享卡片", link: "/api/qqpet_get_coin_bag_template_ark" },
+                { text: "获取宠物福袋随机分享卡片", link: "/api/qqpet_get_coin_bag_random_share_ark" },
+                { text: "上报宠物福袋分享翻倍", link: "/api/qqpet_report_coin_bag_share" },
               ],
             },
             {
