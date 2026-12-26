@@ -1,9 +1,8 @@
 # qqpet_get_my_suits
 
-获取我的宠物套装。仅支持 `android` 账号。
+获取当前宠物已保存的自定义套装列表。仅支持 `android` 账号。
 
 ## 调用
-
 
 ```json
 {
@@ -14,13 +13,12 @@
     "self_id": 123456789,
     "platform": "android",
     "request": {
-      "client_version": "9.3.70",
-      "field_2": "123456789"
+      "client_version": "9.3.80",
+      "base_resource_id": "1001"
     }
   }
 }
 ```
-
 
 ## 参数
 
@@ -34,10 +32,10 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `client_version` | string | 否 | 客户端版本 |
-| `field_2` | string | 否 | 当前宠物资源标识，来自 `qqpet_get_user_pet` 的 `response.pet.field_1` |
+| `client_version` | string | 否 | 客户端版本号（如 `"9.3.80"`） |
+| `base_resource_id` | string | 否 | 宠物基础形象资源 ID，来自 `qqpet_get_user_pet` 返回的宠物基础资源标识；十进制整数字符串 |
 
-较长的 ID 或序号请使用字符串，避免 JavaScript 数字精度丢失。
+64 位整数参数支持传入十进制整数字符串，避免 JavaScript 数字精度丢失。
 
 ## 返回值
 
@@ -50,12 +48,23 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | [PetSuit[]](#pet-suit) | 我的套装列表；每项为完整套装对象，可作为保存套装的 `request.suit` |
+| `suits` | [object[]](#response-suits) | 已保存的宠物自定义套装列表 |
+| `resource_info` | [object](#response-resource-info) | 公共渲染资源配置信息，未下发时省略 |
 
-保存时沿用本次查询的版本、宠物资源标识和完整套装对象。参见[查询后保存的完整示例](./qqpet_save_one_suit)。
+### response.suits[] {#response-suits}
 
-<!--@include: ../../snippets/qqpet/suit.md-->
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | object | 扩展字段，含义暂未明确 |
+| `field_2` | object | 扩展字段，含义暂未明确 |
+| `field_3` | string | 扩展字段，含义暂未明确 |
+| `field_4` | string | 扩展字段，含义暂未明确；十进制整数字符串 |
+| `field_5` | string | 扩展字段，含义暂未明确 |
+| `field_6` | string | 扩展字段，含义暂未明确；十进制整数字符串 |
 
-<!--@include: ../../snippets/qqpet/accessory.md-->
+### response.resource_info {#response-resource-info}
 
-<!--@include: ../../snippets/qqpet/model.md-->
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | object[] | 扩展字段，含义暂未明确 |
+| `field_2` | string | 扩展字段，含义暂未明确 |

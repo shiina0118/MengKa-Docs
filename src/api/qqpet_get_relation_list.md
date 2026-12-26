@@ -42,10 +42,11 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `cursor` | string | 否 | 上一页返回的游标；首页可省略 |
-| `source` | number | 否 | 目录场景；PK候选示例为7，其他场景按实际支持的值填写 |
+| `source` | number | 否 | 目录场景；例如 `6` 为打工可雇佣好友宠物列表，`7` 为 PK 候选列表 |
 | `field_3` | string | 否 | 扩展数据，说明待补充；十进制整数字符串 |
 | `lbs` | [Lbs](#request-lbs) | 否 | 位置筛选信息 |
 | `switch_lbs` | boolean | 否 | 是否启用位置筛选 |
+| `field_6` | number | 否 | 排行评分维度枚举值，含义暂未明确 |
 
 ### request.lbs（Lbs） {#request-lbs}
 
@@ -60,6 +61,8 @@
 | `field_7` | string | 否 | 最近活跃时间；十进制整数字符串 |
 | `field_8` | string | 否 | 国家/地区 |
 | `field_9` | boolean | 否 | 是否直辖区域 |
+| `field_10` | string | 否 | 扩展位置字段，含义暂未明确 |
+| `field_11` | string | 否 | 扩展位置字段，含义暂未明确 |
 
 ## 返回值
 

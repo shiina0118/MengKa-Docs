@@ -57,6 +57,8 @@
 | `13` | `punishment` | 处罚或封禁状态信息 |
 | `14` | `coin_bag` | 福袋 ID、到期时间与领取状态 |
 | `15` | `equipped_career` | 当前佩戴的职业头衔与图标 |
+| `16` | `bgm` | 家园场景背景音效开关与曲目资源配置 |
+| `17` | `daily_share` | 每日分享入口展示状态与红点信息 |
 | `19` | `shield` | 保护罩等级与生效对象列表 |
 | `20` | `rebirth` | 重生/迁移阶段状态 |
 
@@ -91,6 +93,8 @@
 | `punishment` | [PunishmentMetric](#punishment-metric) | 仅 `msg_type = 13` 且解析成功时返回 |
 | `coin_bag` | [CoinBag](./qqpet_get_coin_bag_detail.md#coin-bag) | 仅 `msg_type = 14` 且解析成功时返回，包含福袋 ID、过期时间和领取状态 |
 | `equipped_career` | [EquippedCareerMetric](#equipped-career-metric) | 仅 `msg_type = 15` 且解析成功时返回 |
+| `bgm` | [BgmMetric](#bgm-metric) | 仅 `msg_type = 16` 且解析成功时返回 |
+| `daily_share` | [DailyShareMetric](#daily-share-metric) | 仅 `msg_type = 17` 且解析成功时返回 |
 | `shield` | [ShieldMetric](#shield-metric) | 仅 `msg_type = 19` 且解析成功时返回 |
 | `rebirth` | [RebirthMetric](#rebirth-metric) | 仅 `msg_type = 20` 且解析成功时返回 |
 | `*_decode_error` | string | 仅当对应类型的结构化字段解析失败时返回（如 `coin_bag_decode_error`）；原始 `payload` 与其他指标仍正常返回 |
@@ -178,6 +182,20 @@
 | `name` | string | 当前装备的职业头衔名称 |
 | `jump_url` | string | 职业跳转地址 |
 | `icon` | string | 职业图标地址 |
+
+### 背景音效指标（BgmMetric） {#bgm-metric}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `configs` | object[] | 场景音效分类与音频资源列表 |
+| `scene_audio_switch` | boolean | 是否开启家园场景音效 |
+
+### 每日分享指标（DailyShareMetric） {#daily-share-metric}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `show_entry` | boolean | 是否展示每日分享入口 |
+| `red_dot` | object | 每日分享红点与提示文案信息，未下发时省略 |
 
 ### 保护罩指标（ShieldMetric） {#shield-metric}
 

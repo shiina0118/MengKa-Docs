@@ -50,3 +50,6 @@
 | `field_2` | string | 扩展结果，说明待补充 |
 | `field_3` | boolean | 扩展结果，说明待补充 |
 | `field_4` | string | 扩展结果，说明待补充 |
+| `field_5` | string[] | 扩展字符串列表，含义暂未明确 |
+| `field_6` | object[] | 扩展字典条目列表，含义暂未明确 |
+| `field_7` | object[] | 扩展字典条目列表，含义暂未明确 |
