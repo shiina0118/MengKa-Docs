@@ -229,6 +229,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: "查询红包详细信息", link: "/api/get_red_packet_info" },
+                { text: "查询红包领取详情", link: "/api/get_red_packet_detail" },
                 { text: "查询群内可领取红包", link: "/api/get_group_red_packets" },
                 { text: "领取红包", link: "/api/grab_red_packet" },
                 { text: "上传语音红包口令", link: "/api/upload_red_packet_voice" },
