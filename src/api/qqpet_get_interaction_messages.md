@@ -13,7 +13,10 @@
   "params": {
     "self_id": 123456789,
     "platform": "android",
-    "request": {}
+    "request": {
+      "page": 0,
+      "filter_type": 0
+    }
   }
 }
 ```
@@ -25,7 +28,15 @@
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
 | `platform` | string | 是 | 账号平台：`android` / `pc` |
-| `request` | object | 否 | 本次操作的参数，默认 `{}` |
+| `request` | [Request](#request) | 否 | 本次操作的参数，默认 `{}` |
+
+### request（Request） {#request}
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `page` | number | 否 | 页码，从 `0` 开始 |
+| `count` | number | 否 | 单页数量，省略时使用服务端默认条数 |
+| `filter_type` | number | 否 | 筛选类型，例如 `0` 为全部、`1` 为按特定互动类型筛选 |
 
 ## 返回值
 
@@ -41,6 +52,7 @@
 | `messages` | [Message[]](#response-messages) | 互动消息列表 |
 | `extra_messages` | [Message[]](#response-messages) | 其他互动消息列表 |
 | `field_3` | boolean | 扩展数据，说明待补充 |
+| `has_more` | boolean | 是否还有下一页消息 |
 
 ### response.messages[]（Message） {#response-messages}
 

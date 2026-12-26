@@ -68,6 +68,7 @@
 | `work` | `51` | 打工 |
 | `study` | `2` | 学习 |
 | `adventure` | `101` | 冒险 |
+| `pk` | `151` | PK |
 | `unknown` | 其他值 | 外出中，但类型未识别；`status_code` 保留原始取值 |
 
 ### 雇佣角色 {#hire-role}

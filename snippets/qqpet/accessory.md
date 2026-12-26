@@ -14,6 +14,10 @@
 | `field_9` | boolean | 保留开关项 |
 | `field_10` | object | 保留附加信息；其 `field_1` 为 `string[]` |
 | `field_11` | string[] | 保留项，十进制整数字符串数组 |
+| `field_12` | object | 保留营销与持有信息 |
+| `field_13` | number | 保留分组类型 |
+| `field_15` | string | 保留文本项 |
+| `field_16` | object | 保留版本提示信息 |
 | `field_100` | [PetAccessoryExtra[]](#pet-accessory-extra) | 保留附加列表 |
 
 ### 装扮附加项（PetAccessoryExtra） {#pet-accessory-extra}
@@ -22,5 +26,6 @@
 | --- | --- | --- |
 | `field_1` | string | 保留项，十进制整数字符串 |
 | `field_2` | string[] | 保留项，十进制整数字符串数组 |
-| `field_3` | number[] | 保留非负整数数组 |
+| `field_3` | number[] | 保留整数数组 |
 | `field_4` | string | 保留项，十进制整数字符串 |
+| `field_5` | number | 保留整数项 |

@@ -14,7 +14,9 @@
   "params": {
     "self_id": 123456789,
     "platform": "android",
-    "request": {}
+    "request": {
+      "share_card_style": 1
+    }
   }
 }
 ```
@@ -25,7 +27,13 @@
 | --- | --- | --- | --- |
 | `self_id` | number | 是 | 在线 Bot QQ 号 |
 | `platform` | string | 是 | 账号平台：`android` / `pc` |
-| `request` | object | 否 | 本接口无请求参数，默认 `{}` |
+| `request` | [Request](#request) | 否 | 本次操作的参数，默认 `{}` |
+
+### request（Request） {#request}
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `share_card_style` | number | 否 | 每日分享卡片样式，当前传 `1` |
 
 ## 返回值
 

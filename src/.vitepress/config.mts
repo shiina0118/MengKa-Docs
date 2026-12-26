@@ -353,6 +353,16 @@ export default defineConfig({
               ],
             },
             {
+              text: "每日分享",
+              collapsed: true,
+              items: [
+                { text: "查询宠物每日分享面板", link: "/api/qqpet_get_daily_share_panel" },
+                { text: "获取宠物每日分享卡片", link: "/api/qqpet_get_daily_share_ark" },
+                { text: "上报宠物每日分享结果", link: "/api/qqpet_report_daily_share" },
+                { text: "领取宠物每日分享奖励", link: "/api/qqpet_claim_daily_share" },
+              ],
+            },
+            {
               text: "装扮与套装",
               collapsed: true,
               items: [
@@ -374,13 +384,18 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: "查询宠物状态", link: "/api/qqpet_get_pet_status" },
-                { text: "处理宠物故事后续", link: "/api/qqpet_do_after_story_info" },
-                { text: "获取其他宠物状态", link: "/api/qqpet_get_other_pet_status_info" },
-                { text: "获取宠物故事状态", link: "/api/qqpet_get_pet_story_status" },
+                { text: "获取宠物学习学园与课程", link: "/api/qqpet_get_study_courses" },
+                { text: "获取宠物打工事件列表", link: "/api/qqpet_get_work_events" },
                 { text: "发起宠物活动或PK", link: "/api/qqpet_start_story" },
                 { text: "鼓励宠物", link: "/api/qqpet_encourage_pet" },
                 { text: "获取宠物活动详情", link: "/api/qqpet_get_story_info" },
                 { text: "获取宠物活动过程", link: "/api/qqpet_get_story_process" },
+                { text: "处理宠物故事后续", link: "/api/qqpet_do_after_story_info" },
+                { text: "获取宠物故事结算卡片", link: "/api/qqpet_get_story_settlement" },
+                { text: "清理宠物故事完成红点", link: "/api/qqpet_clear_story_red_dot" },
+                { text: "获取宠物故事历史记录", link: "/api/qqpet_get_story_history" },
+                { text: "获取其他宠物状态", link: "/api/qqpet_get_other_pet_status_info" },
+                { text: "获取宠物故事状态", link: "/api/qqpet_get_pet_story_status" },
                 { text: "获取宠物活动道具目录", link: "/api/qqpet_get_prop_catalog" },
                 { text: "使用宠物活动道具", link: "/api/qqpet_use_props" },
                 { text: "获取宠物活动选项", link: "/api/qqpet_get_activity_options" },
@@ -392,6 +407,7 @@ export default defineConfig({
               collapsed: true,
               items: [
                 { text: "获取宠物职业树", link: "/api/qqpet_get_career_tree" },
+                { text: "解锁宠物职业等级", link: "/api/qqpet_unlock_career" },
                 { text: "装备宠物职业", link: "/api/qqpet_equip_career" },
                 { text: "获取宠物实时战力", link: "/api/qqpet_get_pk_power" },
                 { text: "获取宠物勋章图鉴", link: "/api/qqpet_get_medal_gallery" },

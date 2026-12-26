@@ -71,6 +71,9 @@
 | `item_id` | string | 否 | 用品或商品 ID，使用相应目录返回的值；十进制整数字符串 |
 | `count` | string | 否 | 数量；十进制整数字符串 |
 | `field_4` | number | 否 | 扩展数据，说明待补充 |
+| `field_5` | string | 否 | 扩展数据，说明待补充 |
+| `currency_type` | number | 否 | 单项商品币种，省略时以顶层 `currency_type` 为准 |
+| `field_7` | string | 否 | 扩展数据，十进制整数字符串，说明待补充 |
 
 ## 返回值
 

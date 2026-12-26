@@ -17,7 +17,8 @@
     "platform": "android",
     "request": {
       "cursor_seq": "0",
-      "count": 20
+      "count": 20,
+      "filter_type": 0
     }
   }
 }
@@ -38,6 +39,7 @@
 | --- | --- | --- | --- |
 | `cursor_seq` | string | 否 | 上一页返回的序列值，首页可传"0"；十进制整数字符串 |
 | `count` | number | 否 | 数量 |
+| `filter_type` | number | 否 | 筛选类型，例如 `0` 为全部、`1` 为按特定互动类型筛选 |
 
 ## 返回值
 

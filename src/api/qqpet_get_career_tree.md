@@ -1,6 +1,8 @@
 # qqpet_get_career_tree
 
-获取宠物职业树。仅支持 `android` 账号。
+获取宠物职业树及各职业等级解锁状态。仅支持 `android` 账号。
+
+满足解锁条件时可调用 [qqpet_unlock_career](./qqpet_unlock_career) 解锁职业等级；佩戴头衔使用 [qqpet_equip_career](./qqpet_equip_career)；查询该职业的打工事件使用 [qqpet_get_work_events](./qqpet_get_work_events)。
 
 ## 调用
 
@@ -15,7 +17,7 @@
     "platform": "android",
     "request": {
       "pet_id": "PET_ID",
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -35,7 +37,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
-| `outdoor_version` | number | 否 | 户外功能版本；当前调用示例为2 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版传 `4` |
 
 ## 返回值
 
@@ -90,3 +92,7 @@
 | `field_7` | object | 扩展数据，含义暂未明确 |
 | `field_8` | boolean | 扩展数据，说明待补充 |
 | `field_9` | string | 扩展数据，说明待补充 |
+| `field_10`、`field_11` | number | 当前等级经验进度与升级上限 |
+| `field_12` | boolean | 扩展状态标记，说明待补充 |
+| `field_13` | string | 扩展数据，十进制整数字符串，说明待补充 |
+| `field_14`、`field_15` | boolean | 扩展状态标记，说明待补充 |

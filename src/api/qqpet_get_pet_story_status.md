@@ -15,7 +15,8 @@
     "platform": "android",
     "request": {
       "pet_id": "PET_ID",
-      "field_2": 0
+      "field_2": 0,
+      "outdoor_version": 4
     }
   }
 }
@@ -36,6 +37,7 @@
 | --- | --- | --- | --- |
 | `pet_id` | string | 否 | 宠物 ID |
 | `field_2` | number | 否 | 扩展参数，说明待补充 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版传 `4` |
 
 ## 返回值
 
@@ -51,3 +53,4 @@
 | `field_1` | object | 扩展结果，含义暂未明确 |
 | `field_2` | string | 扩展结果，说明待补充 |
 | `field_3` | object | 扩展结果，含义暂未明确 |
+| `server_version` | object | 服务端户外版本信息，未返回时省略 |

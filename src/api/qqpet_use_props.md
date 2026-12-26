@@ -7,7 +7,7 @@
 ## 调用流程
 
 1. 从活动启动结果或 [qqpet_get_story_info](./qqpet_get_story_info) 获取当前正在进行的 `story_id`。必须与 `pet_id` 对应，不能使用已结束或上一次活动的 ID。
-2. 调用 [qqpet_get_story_process](./qqpet_get_story_process)，传入该宠物和活动 ID，`outdoor_version` 使用 `2`。
+2. 调用 [qqpet_get_story_process](./qqpet_get_story_process)，传入该宠物和活动 ID，`outdoor_version` 使用 `4`。
 3. 检查 `store_items[]` 的 `enabled`、`total_use_limit`，以及道具的 `usable`、`use_limit`、`used_count` 和库存数量。`item_id` 取自该道具或 [商品目录](./qqpet_get_prop_catalog)；学习类别为 `"356"`，打工为 `"357"`。
 4. 为本次操作生成新的 `request_id`，提交所选道具及数量。
 5. 按 `response.stocks[]` 中的 `app_id`、`item_id` 更新剩余库存；展示非空的 `toast_words` 和增益提示。需要刷新完整活动状态时，再查询活动过程。
@@ -61,6 +61,8 @@
 | `app_id` | string | 是 | 道具类别；`"356"` 学习、`"357"` 打工 |
 | `items` | [ConsumeItem[]](#consume-item) | 是 | 非空数组，同一 `item_id` 只能出现一次；多个数量合并到 `count` |
 | `request_id` | string | 是 | 本次操作的非空流水标识；按“当前毫秒时间戳_随机整数”生成，每次新的操作使用新值，不要复用文档示例 |
+| `field_6` | boolean | 否 | 扩展开关参数，常规调用可省略 |
+| `pass_through` | string | 否 | 透传上下文字符串，常规调用可省略 |
 
 ### request.items[]（ConsumeItem） {#consume-item}
 
@@ -87,6 +89,9 @@
 | `end_info_extra_tip` | [PropRewardTip](#prop-reward-tip) | 增益提示，未返回时省略 |
 | `used_items` | [UsedProp[]](#used-prop) | 本次活动已使用的道具；不是剩余库存，也不要直接当作本次扣减量 |
 | `toast_words` | string[] | 回应文案；展示其中非空的内容 |
+| `field_5` | [UsedProp[]](#used-prop) | 扩展道具列表，未提供时为 `[]` |
+| `field_10` | boolean | 扩展标记 |
+| `guide` | object | 引导信息，未返回时省略 |
 
 ### 剩余库存（PropStock） {#prop-stock}
 

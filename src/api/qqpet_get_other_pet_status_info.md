@@ -17,7 +17,8 @@
       "friend_pet_id": "FRIEND_PET_ID",
       "friend_uin": "123456789",
       "pet_id": "PET_ID",
-      "field_4": 0
+      "field_4": 0,
+      "outdoor_version": 4
     }
   }
 }
@@ -40,6 +41,7 @@
 | `friend_uin` | string | 否 | 好友 QQ 号 |
 | `pet_id` | string | 否 | 宠物 ID |
 | `field_4` | number | 否 | 扩展参数，说明待补充 |
+| `outdoor_version` | number | 否 | 户外功能版本；当前传 `2` 或 `4` |
 
 ## 返回值
 

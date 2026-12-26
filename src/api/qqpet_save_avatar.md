@@ -59,6 +59,10 @@
 | --- | --- | --- | --- |
 | `field_1` | [PetAccessory[]](#pet-accessory) | 是 | 装扮列表，来自 `qqpet_get_user_pet` 的 `response.pet.field_2` |
 | `field_2` | [PetModel](#pet-model) | 是 | 模型信息，来自同次查询的 `response.pet.field_3` |
+| `field_3` | object | 否 | 毛色预设项，常规保存可省略 |
+| `field_4` | string[] | 否 | 扩展项，十进制整数字符串数组 |
+| `field_5` | string | 否 | 扩展项，十进制整数字符串 |
+| `field_99` | number | 否 | 扩展参数，常规保存可省略 |
 
 较长的 ID 或序号请使用字符串，避免 JavaScript 数字精度丢失。不要将整个 `pet` 对象直接作为 `request`。
 
@@ -67,7 +71,16 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `self_id` | number | 当前 Bot QQ 号 |
-| `response` | object | 本次操作的返回数据；`_unknown_fields` 为 Base64 字符串数组，内容含义暂未明确 |
+| `response` | [Response](#response) | 本次操作的返回数据 |
+
+### response（Response） {#response}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `pet` | object | 保存后的宠物完整信息，未返回时省略 |
+| `auth_result` | object | 装扮鉴权结果信息，未返回时省略 |
+| `field_100` | boolean | 扩展状态标记 |
+| `toast_window` | object | 提示弹窗信息，未返回时省略 |
 
 <!--@include: ../../snippets/qqpet/accessory.md-->
 

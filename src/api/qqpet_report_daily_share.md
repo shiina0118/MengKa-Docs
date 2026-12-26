@@ -16,7 +16,9 @@
     "platform": "android",
     "request": {
       "share_token": "SHARE_TOKEN",
-      "target_uin": "987654321"
+      "target_uin": "987654321",
+      "has_red_dot": false,
+      "share_card_style": 1
     }
   }
 }
@@ -36,6 +38,8 @@
 | --- | --- | --- | --- |
 | `share_token` | string | 是 | `qqpet_get_daily_share_ark` 返回的 `response.share_token`，必须原样传递 |
 | `target_uin` | string | 是 | 实际接收分享的好友或群 QQ 号，使用字符串传递 |
+| `has_red_dot` | boolean | 否 | 上报前每日分享按钮是否带有红点状态 |
+| `share_card_style` | number | 否 | 每日分享卡片样式，当前传 `1` |
 
 ## 返回值
 
@@ -43,6 +47,7 @@
 | --- | --- | --- |
 | `self_id` | number | 当前 Bot QQ 号 |
 | `response.panel` | object | 上报后的每日分享面板，服务端未下发时省略 |
+| `response.award_panel` | object | 奖励面板（结构同 [qqpet_claim_daily_share](./qqpet_claim_daily_share.md#award_panel)），服务端未下发时省略 |
 
 ### panel
 

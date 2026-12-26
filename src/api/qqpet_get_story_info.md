@@ -19,7 +19,7 @@
       "page": 6000,
       "pet_id": "PET_ID",
       "story_id": "STORY_ID",
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -41,7 +41,7 @@
 | `page` | number | 否 | 页面场景值；活动详情示例为6000，行为反应示例为1000 |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
 | `story_id` | string | 否 | 活动状态返回的任务 ID |
-| `outdoor_version` | number | 否 | 户外功能版本；当前调用示例为2 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版传 `4` |
 
 ## 返回值
 
@@ -61,9 +61,11 @@
 | `field_5` | [Field5](#response-field-5) | 扩展数据，说明待补充 |
 | `field_6` | [Field6](#response-field-6) | 扩展数据，说明待补充 |
 | `pk_battle` | [PkBattle](#response-pk-battle) | PK双方与战斗结果 |
-| `field_8` | number | 扩展数据，说明待补充 |
+| `field_8` | string | 扩展数据，说明待补充；十进制整数字符串 |
 | `field_9` | string | 扩展数据，说明待补充 |
+| `season_red_dot` | object | 赛季红点信息，未返回时省略 |
 | `field_100` | [Field22](#response-field-1-field-22) | 扩展数据，说明待补充 |
+| `server_version` | object | 服务端户外版本信息，未返回时省略 |
 
 ### response.field_1[]（Field1） {#response-field-1}
 
@@ -78,6 +80,8 @@
 | `field_21` | number | 扩展数据，说明待补充 |
 | `field_22` | [Field22](#response-field-1-field-22) | 扩展数据，说明待补充 |
 | `field_23` | boolean | 扩展数据，说明待补充 |
+| `outdoor_version` | number | 户外功能版本号 |
+| `story_v2701` | object | 新版学习/打工附加信息（含 `title`、`school_stage`、`school_grade`、`career_type`、`career_level`），未返回时省略 |
 
 ### response.field_1[].field_22（Field22） {#response-field-1-field-22}
 
@@ -95,6 +99,8 @@
 | `field_4` | string | 扩展数据，说明待补充；十进制整数字符串 |
 | `field_5` | boolean | 扩展数据，说明待补充 |
 | `field_6` | [ResponseField6](#response-status-info-field-6) | 扩展数据，说明待补充 |
+| `field_7` | string | 扩展数据，十进制整数字符串，说明待补充 |
+| `outdoor_version` | number | 本次活动的户外版本号 |
 
 ### response.status_info.field_6（ResponseField6） {#response-status-info-field-6}
 

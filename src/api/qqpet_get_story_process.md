@@ -6,7 +6,7 @@
 
 ## 道具库存读取
 
-1. 从活动启动结果或 [qqpet_get_story_info](./qqpet_get_story_info) 获取当前活动的 `story_id`，连同对应的 `pet_id` 查询；`outdoor_version` 使用 `2`。
+1. 从活动启动结果或 [qqpet_get_story_info](./qqpet_get_story_info) 获取当前活动的 `story_id`，连同对应的 `pet_id` 查询；`outdoor_version` 使用 `4`。
 2. 遍历 `response.store_items[].bag_items[]`。道具 ID 为 `bag_item.item_id`，拥有数量为 `bag_item.marketing_entries.ownership.quantity`。
 3. 同时检查分组的 `enabled`、`total_use_limit` 和道具的 `usable`、`use_limit`、`used_count`。`used_count`、`used_items` 是本次活动已使用数量，不是剩余库存。
 4. 商品价格、效果与实际商品 ID 可另查 [qqpet_get_prop_catalog](./qqpet_get_prop_catalog)；确认可用后，使用 [qqpet_use_props](./qqpet_use_props) 消耗道具。
@@ -27,7 +27,7 @@
     "request": {
       "story_id": "STORY_ID",
       "pet_id": "PET_ID",
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -48,7 +48,7 @@
 | --- | --- | --- | --- |
 | `story_id` | string | 否 | 活动状态返回的任务 ID |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
-| `outdoor_version` | number | 否 | 户外功能版本；当前调用示例为2 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版学习与打工传 `4` |
 
 ## 返回值
 
@@ -75,9 +75,12 @@
 | `field_12` | string | 扩展数据，说明待补充；十进制整数字符串 |
 | `field_13` | string | 扩展数据，说明待补充；十进制整数字符串 |
 | `field_14` | string | 扩展数据，说明待补充；十进制整数字符串 |
+| `hiree_process` | object | 协作打工被雇佣方过程信息，未返回时省略 |
 | `store_items` | [PropStore[]](#prop-store) | 本次活动的道具分组；未提供时为 `[]` |
 | `end_info_extra_tip` | [PropRewardTip](#prop-reward-tip) | 活动增益提示，未返回时省略 |
 | `used_items` | [UsedProp[]](#used-prop) | 本次活动已使用道具，不是剩余库存 |
+| `process_v2701` | object | 新版学习/打工活动过程详情（含 `stages`、`event_id`、`event_name`、`study_process`、`start_time`、`end_time`、`total_seconds`、`left_seconds`、`rewards`、`study_ui`、`work_ui`），未返回时省略 |
+| `guide` | object | 引导信息，未返回时省略 |
 
 ### response.process_info（ProcessInfo） {#response-process-info}
 
@@ -144,6 +147,10 @@
 | `unusable_reason` | number | 不可使用原因，具体枚举含义暂未明确 |
 | `use_limit` | string | 本道具在当前活动中的使用上限，十进制整数字符串 |
 | `used_count` | string | 本道具在当前活动中已使用数量，十进制整数字符串 |
+| `field_6` | object | 附加道具效果信息，未返回时省略 |
+| `field_7` | string | 扩展数据，十进制整数字符串，含义暂未明确 |
+| `field_8`、`field_9` | string | 扩展数据，含义暂未明确 |
+| `field_10` | boolean | 扩展数据，含义暂未明确 |
 
 本接口返回查询时的状态；与使用操作并发时可能发生变化，以服务端最终使用结果为准。不要根据 `usable` 单独认定一定能成功。
 

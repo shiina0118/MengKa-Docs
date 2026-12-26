@@ -18,7 +18,7 @@
     "request": {
       "event_type": 6100,
       "pet_id": "PET_ID",
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -39,7 +39,7 @@
 | --- | --- | --- | --- |
 | `event_type` | number | 否 | 活动类型：6100 学习、6400 工作、6700 冒险、6900 PK |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
-| `outdoor_version` | number | 否 | 户外功能版本；当前调用示例为2 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版学习与打工传 `4` |
 
 ## 返回值
 
@@ -56,7 +56,9 @@
 | `attributes` | [Attributes](#response-attributes) | 成长属性 |
 | `career_type` | number | 职业类型，使用职业树或总览返回的值 |
 | `school_stage` | number | 学习阶段，使用活动总览返回的值 |
+| `last_sub_event_type` | string | 最近一次细分事件值，十进制整数字符串 |
 | `guide` | [Field22](#response-stories-field-22) | 当前引导信息 |
+| `server_version` | object | 服务端户外版本信息，未返回时省略 |
 
 ### response.stories[]（Story） {#response-stories}
 
@@ -71,6 +73,8 @@
 | `field_21` | number | 扩展数据，说明待补充 |
 | `field_22` | [Field22](#response-stories-field-22) | 扩展数据，说明待补充 |
 | `field_23` | boolean | 扩展数据，说明待补充 |
+| `outdoor_version` | number | 该活动条目的户外版本号 |
+| `story_v2701` | object | 新版学习/打工条目附加信息（含 `title`、`school_stage`、`school_grade`、`career_type`、`career_level`），未返回时省略 |
 
 ### response.stories[].field_22（Field22） {#response-stories-field-22}
 

@@ -28,6 +28,7 @@
 | `bag_item` | [PropBagItem](#prop-bag-item) | 道具信息，未返回时省略 |
 | `used_count` | string | 本次活动已使用数量，十进制整数字符串；不是剩余库存 |
 | `tips` | string | 该道具的提示文案 |
+| `field_4` | object | 附加效果数值信息，未返回时省略 |
 
 ### 增益提示（PropRewardTip） {#prop-reward-tip}
 
@@ -38,6 +39,8 @@
 | `field_3` | string | 含义暂未明确 |
 | `tips_markdown` | string | Markdown 提示内容 |
 | `ad_reward_info` | [PropAdRewardInfo](#prop-ad-reward-info) | 广告奖励状态信息，未返回时省略；此对象不表示已领取广告奖励 |
+| `field_6` | string | 含义暂未明确 |
+| `field_7` | object | 卡片奖励附加信息，未返回时省略 |
 
 ### 广告奖励状态（PropAdRewardInfo） {#prop-ad-reward-info}
 
@@ -45,6 +48,7 @@
 | --- | --- | --- |
 | `unlock_status` | number | 解锁状态，具体枚举含义暂未明确 |
 | `field_2` | number | 含义暂未明确 |
+| `field_3` | string | 含义暂未明确 |
 
 ### 商品分组信息（PropGoodsGroup） {#prop-goods-group}
 
@@ -107,6 +111,8 @@
 | `field_1`、`field_13`、`field_14`、`field_101`、`field_102` | string | 含义暂未明确 |
 | `field_2` | string | 含义暂未明确，十进制整数字符串 |
 | `field_15`、`field_16` | number | 含义暂未明确 |
+| `field_17` | string | 含义暂未明确 |
+| `field_18` | string | 含义暂未明确，十进制整数字符串 |
 
 ### 商品活动信息（PropGoodsActivity） {#prop-goods-activity}
 
@@ -114,3 +120,4 @@
 | --- | --- | --- |
 | `field_1` | number | 含义暂未明确 |
 | `field_2`、`field_3`、`field_4` | string | 含义暂未明确 |
+| `field_5` | string | 含义暂未明确，十进制整数字符串 |

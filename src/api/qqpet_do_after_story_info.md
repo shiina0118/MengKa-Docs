@@ -2,7 +2,7 @@
 
 处理宠物故事后续：活动到期后结算，或提前召回正在打工、学习、冒险的宠物。仅支持 `android` 账号。
 
-结算动态活动或PK时，使用真实的 `story_id`、`pet_id`，填写 `field_2: 6000` 和 `outdoor_version: 2`。首页流程仍可使用原有页面值。
+结算户外活动或PK时，使用真实的 `story_id`、`pet_id`，填写 `field_2: 6000` 和 `outdoor_version: 4`。首页流程仍可使用原有页面值。
 
 ## 调用流程
 
@@ -31,7 +31,7 @@
       "field_2": 6000,
       "pet_id": "PET_ID",
       "field_4": 0,
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -52,7 +52,7 @@
       "field_2": 6000,
       "pet_id": "PET_ID",
       "field_4": 3,
-      "outdoor_version": 2
+      "outdoor_version": 4
     }
   }
 }
@@ -76,7 +76,7 @@
 | `field_2` | number | 否 | 页面场景；首页流程为1000，动态活动和PK为6000 |
 | `pet_id` | string | 否 | 当前 Bot 自己的宠物 ID |
 | `field_4` | number | 否 | 结算来源：`0` 为到期结算，`3` 为提前召回 |
-| `outdoor_version` | number | 否 | 户外功能版本；动态活动与PK使用2 |
+| `outdoor_version` | number | 否 | 户外功能版本；新版户外活动与PK使用 `4` |
 
 ## 提前召回
 
@@ -108,7 +108,8 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | object | 扩展结果，含义暂未明确 |
+| `field_1` | object | 活动结算详情（包含 `study_end`、`work_end`、`adventure_end`、`pk_end`、`end_v2701` 及 `outdoor_version` 等结构化结果） |
+| `guide` | object | 结算触发的年级升级、毕业或职业升级引导信息，未返回时省略 |
 
 ## 使用限制与错误处理
 

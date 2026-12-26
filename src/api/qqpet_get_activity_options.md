@@ -2,7 +2,9 @@
 
 获取宠物活动选项。仅支持 `android` 账号。
 
-读取当前可选活动、耗时、消耗、奖励与限制提示。不要仅凭选项名称推断是否可执行。
+读取冒险或 PK 的可选活动、耗时、消耗、奖励与限制提示。不要仅凭选项名称推断是否可执行。
+
+新版学习（`6100`）与新版打工（`6400`）已分别改为调用 [qqpet_get_study_courses](./qqpet_get_study_courses) 和 [qqpet_get_work_events](./qqpet_get_work_events) 获取课程与打工事件；冒险（`6700`）与 PK（`6900`）继续使用本接口。
 
 ## 调用
 
@@ -16,10 +18,9 @@
     "self_id": 123456789,
     "platform": "android",
     "request": {
-      "event_type": 6100,
+      "event_type": 6700,
       "pet_id": "PET_ID",
-      "school_stage": 1,
-      "outdoor_version": 2
+      "outdoor_version": 3
     }
   }
 }
@@ -38,13 +39,13 @@
 
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `event_type` | number | 否 | 活动类型：6100 学习、6400 工作、6700 冒险、6900 PK |
+| `event_type` | number | 否 | 活动类型：`6700` 冒险、`6900` PK（新版学习与打工请使用各自的专用查询接口） |
 | `pet_id` | string | 否 | 宠物 ID，不能用 QQ 号代替 |
 | `target_pet_id` | string | 否 | 对方宠物 ID |
 | `field_4` | string | 否 | 扩展数据，说明待补充 |
 | `career_type` | number | 否 | 职业类型，使用职业树或总览返回的值 |
 | `school_stage` | number | 否 | 学习阶段，使用活动总览返回的值 |
-| `outdoor_version` | number | 否 | 户外功能版本；当前调用示例为2 |
+| `outdoor_version` | number | 否 | 户外功能版本；冒险示例为 `3`，PK 示例为 `2` |
 
 ## 返回值
 
@@ -60,6 +61,8 @@
 | `items` | [Item[]](#response-items) | 条目列表 |
 | `field_2` | string | 扩展数据，说明待补充 |
 | `pk_guard` | [PkGuard](#response-pk-guard) | PK保镖信息 |
+| `field_4` | number | 扩展数据，说明待补充 |
+| `field_5` | number | 扩展数据，说明待补充 |
 | `rule_name` | string | 活动规则标题 |
 | `rule_jump_url` | string | 活动规则链接 |
 | `field_12` | string | 扩展数据，说明待补充 |
@@ -82,9 +85,13 @@
 | `reward_has_other` | string | 本次操作的reward_has_other数据 |
 | `field_13` | string | 扩展数据，说明待补充 |
 | `field_14` | string | 扩展数据，说明待补充 |
+| `field_15` ~ `field_17` | string | 扩展数据，说明待补充 |
+| `field_18`、`field_19` | boolean | 扩展数据，说明待补充 |
 | `can_do` | boolean | 当前选项是否可执行 |
 | `toast_msg` | string | 选项的提示信息 |
-| `sub_event_type` | number | 所选活动选项返回的细分事件值；PK 示例为6901 |
+| `sub_event_type` | string | 所选活动选项返回的细分事件值，十进制整数字符串；PK 示例为 `"6901"` |
+| `item_v2` | object | 选项扩展详情，未返回时省略 |
+| `season_red_dot` | object | 赛季红点信息，未返回时省略 |
 
 ### response.pk_guard（PkGuard） {#response-pk-guard}
 
@@ -93,6 +100,8 @@
 | `field_1` | [Field1](#response-pk-guard-field-1) | 扩展数据，说明待补充 |
 | `field_2` | string | 扩展数据，说明待补充；十进制整数字符串 |
 | `field_3` | number | 扩展数据，说明待补充 |
+| `field_4` ~ `field_6` | boolean | 扩展数据，说明待补充 |
+| `field_7` ~ `field_9` | string | 扩展数据，说明待补充 |
 
 ### response.pk_guard.field_1（Field1） {#response-pk-guard-field-1}
 
