@@ -42,11 +42,11 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `cursor` | string | 否 | 上一页返回的游标；首页可省略 |
-| `source` | number | 否 | 目录场景；例如 `6` 为打工可雇佣好友宠物列表，`7` 为 PK 候选列表 |
+| `source` | number | 否 | 目录场景：`2` 好友等级榜、`3` 好友宠物列表、`4` 同城等级榜、`5` 同省等级榜、`6` 打工可雇佣好友宠物列表、`7` PK 候选列表 |
 | `field_3` | string | 否 | 扩展数据，说明待补充；十进制整数字符串 |
-| `lbs` | [Lbs](#request-lbs) | 否 | 位置筛选信息 |
-| `switch_lbs` | boolean | 否 | 是否启用位置筛选 |
-| `field_6` | number | 否 | 排行评分维度枚举值，含义暂未明确 |
+| `lbs` | [Lbs](#request-lbs) | 否 | 位置筛选信息（查询同城/同省等级榜时传入） |
+| `switch_lbs` | boolean | 否 | 是否启用或切换位置筛选 |
+| `field_6` | number | 否 | 排行评分维度枚举值：`1` 学分、`2` 工分、`3` 战力 |
 
 ### request.lbs（Lbs） {#request-lbs}
 
@@ -84,6 +84,7 @@
 | `field_7` | [Lbs](#request-lbs) | 当前账号保存的位置信息 |
 | `field_8` | [Lbs](#request-lbs) | 当前实时位置信息 |
 | `field_9` | boolean | 是否展示位置已变更提示 |
+| `field_10` | object | 扩展宠物条目对象（结构同 [qqpet_get_friend_power_rank](./qqpet_get_friend_power_rank#response-items) 的 `FriendPet`），未返回时省略 |
 
 ### response.items[]（Item） {#response-items}
 
@@ -135,6 +136,8 @@
 | `field_16` | object | 性格详情信息 |
 | `field_17` | object | 当前装备的职业信息 |
 | `field_18` | string | 含义暂未明确 |
+| `field_19` | object | 扩展状态标记对象，未返回时省略 |
+| `field_20` | object | 扩展附加信息对象，未返回时省略 |
 | `field_50` | boolean | 含义暂未明确 |
 
 ### response.items[].field_2（Field2） {#response-items-field-2}
@@ -145,6 +148,7 @@
 | `field_2` | string | 好友昵称 |
 | `field_3` | string | 好友头像 URL |
 | `field_4` | string | 含义暂未明确；十进制整数字符串 |
+| `field_5` | string | 好友性别枚举值；十进制整数字符串 |
 
 ### response.items[].field_4（Field4） {#response-items-field-4}
 
@@ -188,16 +192,19 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `spark_status` | number | 火花状态：`0` 已点亮，`1` 待重燃，`2` 未点亮，`3` 点亮中；其他值暂未知 |
-| `field_2` | number | 含义暂未明确 |
-| `field_3` | boolean | 含义暂未明确 |
-| `field_4` | string | 含义暂未明确 |
-| `field_5` | string | 含义暂未明确；十进制整数字符串 |
-| `field_6` | number | 含义暂未明确 |
-| `field_7` | object | 火花等级信息（包含火花图标 URL 等） |
-| `field_8` | number | 含义暂未明确 |
-| `field_9` | boolean | 互动引导标记（`field_9 === true && field_10 === false` 时提示引导点赞） |
-| `field_10` | boolean | 是否已完成对应互动引导 |
+| `spark_status` | number | 火花状态：`0` 已点亮、`1` 待重燃、`2` 未点亮、`3` 点亮中 |
+| `field_2` | number | 火花累计维持天数 |
+| `field_3` | boolean | 今日双方是否均已互动 |
+| `field_4` | string | 火花会话 ID |
+| `field_5` | string | 火花会话开始时间戳；十进制整数字符串 |
+| `field_6` | number | 冻结期间漏签天数 |
+| `field_7` | object | 火花等级信息（`field_1` 等级、`field_2` 火花图标 URL、`field_3` 描述文案） |
+| `field_8` | number | 剩余可续火花/挽回天数 |
+| `field_9` | boolean | 对方今日是否已互动点赞（`field_9 === true && field_10 === false` 时提示引导回赞） |
+| `field_10` | boolean | 自己今日是否已互动点赞 |
+| `field_11` | string | 扩展字段，含义暂未明确；十进制整数字符串 |
+| `field_12` | string | 扩展字段，含义暂未明确；十进制整数字符串 |
+| `field_13` | object | 火花点亮中进度对象（`field_1` 已培育天数、`field_2` 建立所需天数、`field_3` 培育中图标 URL、`field_4` 培育描述、`field_5` 进度文案），未返回时省略 |
 
 ### response.items[].field_12（Field12） {#response-items-field-12}
 

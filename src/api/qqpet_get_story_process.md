@@ -79,7 +79,7 @@
 | `store_items` | [PropStore[]](#prop-store) | 本次活动的道具分组；未提供时为 `[]` |
 | `end_info_extra_tip` | [PropRewardTip](#prop-reward-tip) | 活动增益提示，未返回时省略 |
 | `used_items` | [UsedProp[]](#used-prop) | 本次活动已使用道具，不是剩余库存 |
-| `process_v2701` | object | 新版学习/打工活动过程详情（含 `stages`、`event_id`、`event_name`、`study_process`、`start_time`、`end_time`、`total_seconds`、`left_seconds`、`rewards`、`study_ui`、`work_ui`），未返回时省略 |
+| `process_v2701` | [ProcessV2701](#process-v2701) | 新版学习/打工活动过程详情，未返回时省略 |
 | `guide` | object | 引导信息，未返回时省略 |
 
 ### response.process_info（ProcessInfo） {#response-process-info}
@@ -138,6 +138,33 @@
 | `bag_items` | [OutdoorProp[]](#outdoor-prop) | 道具及可用状态 |
 | `total_use_limit` | string | 活动总使用上限，十进制整数字符串；不要自行将 `0` 或负值解释为无限制 |
 
+### 新版活动过程详情（ProcessV2701） {#process-v2701}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `stages` | [StoryStage[]](#story-stage) | 活动分阶段进展节点列表 |
+| `event_id` | string | 新版课程或打工事件 ID |
+| `event_name` | string | 课程或打工事件名称（耗时展示回退时也会参考） |
+| `study_process` | [StudyCourseProcess](./qqpet_get_study_courses#study-course-process) | 多课时课程的当前课时进度，非学习活动省略 |
+| `field_5` | boolean | 宠物当前是否处于疲劳状态 |
+| `field_6` | boolean | 扩展数据，含义暂未明确 |
+| `start_time` | string | 活动开始时间戳（秒），十进制整数字符串 |
+| `end_time` | string | 原定预计结束时间戳（秒，不含加速道具缩减），十进制整数字符串 |
+| `deducted_seconds` | string | 使用加速道具已缩减的总秒数，十进制整数字符串 |
+| `real_end_time` | string | 当前实际预计结束时间戳（秒），十进制整数字符串 |
+| `left_seconds` | string | 当前剩余秒数，十进制整数字符串 |
+| `rewards` | [RewardItem[]](./qqpet_get_study_courses#reward-item) | 当前预计或已获得的奖励明细列表 |
+| `study_ui` | [StudyEventUI](./qqpet_get_study_courses#study-event-ui) | 新版学习界面视觉配置，非学习活动省略 |
+| `work_ui` | [WorkEventUI](./qqpet_get_work_events#work-event-ui) | 新版打工界面视觉配置，非打工活动省略 |
+
+### 活动阶段节点（StoryStage） {#story-stage}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 阶段名称 |
+| `field_2` | number | 阶段状态枚举值：`1` 未开始（默认）、`2` 进行中、`3` 已完成 |
+| `field_3` | string | 该阶段配图地址 |
+
 ### 活动道具（OutdoorProp） {#outdoor-prop}
 
 | 字段 | 类型 | 说明 |
@@ -147,10 +174,11 @@
 | `unusable_reason` | number | 不可使用原因，具体枚举含义暂未明确 |
 | `use_limit` | string | 本道具在当前活动中的使用上限，十进制整数字符串 |
 | `used_count` | string | 本道具在当前活动中已使用数量，十进制整数字符串 |
-| `field_6` | object | 附加道具效果信息，未返回时省略 |
-| `field_7` | string | 扩展数据，十进制整数字符串，含义暂未明确 |
-| `field_8`、`field_9` | string | 扩展数据，含义暂未明确 |
-| `field_10` | boolean | 扩展数据，含义暂未明确 |
+| `field_6` | [OutdoorPropExtra](./qqpet_get_work_events#outdoor-prop-extra) | 道具恢复倒计时与数值加成明细，未返回时省略 |
+| `field_7` | string | 道具所属商城 `app_id`（如 `"356"` 学习道具、`"357"` 打工道具），十进制整数字符串 |
+| `field_8` | string | 道具效果简述文案（为空时回退商品名称） |
+| `field_9` | string | 道具卡片背景图片地址 |
+| `field_10` | boolean | 是否隐藏数量角标 |
 
 本接口返回查询时的状态；与使用操作并发时可能发生变化，以服务端最终使用结果为准。不要根据 `usable` 单独认定一定能成功。
 

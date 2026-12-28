@@ -103,7 +103,7 @@
 | --- | --- | --- |
 | `tag_id` | number | 标签 ID，与 `courses[].tag_ids` 对应 |
 | `name` | string | 标签名称 |
-| `field_3` | boolean | 扩展数据，含义暂未明确 |
+| `field_3` | boolean | 是否默认选中该标签 |
 | `icon` | string | 标签图标地址 |
 
 ### 课程视觉配置（StudyEventUI） {#study-event-ui}
@@ -116,16 +116,30 @@
 | `field_13` | string | 扩展数据，含义暂未明确 |
 | `icon_url` | string | 图标地址 |
 | `theme_color` | string | 主题色值 |
-| `bottom_panel_ui` | object | 底部面板图片配置 |
-| `process_icons` | object[] | 学习阶段图标列表 |
+| `bottom_panel_ui` | [BottomPanelUI](#bottom-panel-ui) | 底部面板图片配置 |
+| `process_icons` | [ProcessIcon[]](#process-icon) | 学习阶段图标列表 |
+
+### 底部面板视觉配置（BottomPanelUI） {#bottom-panel-ui}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 底部面板背景图片地址 |
+| `field_2` | string | 底部面板装饰/前景图片地址 |
+
+### 阶段图标（ProcessIcon） {#process-icon}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | number | 课时阶段节点值，与 `study_process.step_values` 对应 |
+| `field_2` | string | 对应阶段的图标地址 |
 
 ### 成长属性（Attributes） {#attributes}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | [AttributeItem](#attribute-item) | 第一项成长属性 |
-| `field_2` | [AttributeItem](#attribute-item) | 第二项成长属性 |
-| `field_3` | [AttributeItem](#attribute-item) | 第三项成长属性 |
+| `field_1` | [AttributeItem](#attribute-item) | 力量属性 |
+| `field_2` | [AttributeItem](#attribute-item) | 智力属性 |
+| `field_3` | [AttributeItem](#attribute-item) | 魅力属性 |
 
 ### 属性条目（AttributeItem） {#attribute-item}
 
@@ -142,7 +156,7 @@
 | `event_name` | string | 课程名称；发起学习时原样传入 `qqpet_start_story` 的 `request.event_name` |
 | `cover_url` | string | 课程封面图片地址 |
 | `event_id` | string | 课程事件 ID；发起学习时原样传入 `qqpet_start_story` 的 `request.event_id`，不要自行构造 |
-| `is_completed` | boolean | 该课程是否已完成 |
+| `is_locked` | boolean | 该课程是否处于锁定状态（`true` 表示尚未解锁；课程是否已修满全部课时请看 `detail.study_process.is_finished`） |
 | `tag_ids` | number[] | 课程所属标签 ID 列表 |
 | `is_recommended` | boolean | 是否为当前推荐课程 |
 | `ui_id` | string | 关联的视觉配置 ID |
@@ -161,12 +175,48 @@
 | `desc` | string | 详细描述 |
 | `study_process` | [StudyCourseProcess](#study-course-process) | 多课时课程的当前课时进度 |
 | `hire` | object | 协作附加信息，学习课程一般不返回 |
-| `locked_info` | object | 未解锁时的锁定原因与解锁条件说明 |
-| `work_collect` | object | 收集附加信息，学习课程一般不返回 |
-| `field_20` | boolean | 扩展数据，含义暂未明确 |
-| `field_21` | boolean | 扩展数据，含义暂未明确 |
-| `field_22` | string | 扩展数据，含义暂未明确 |
+| `locked_info` | [LockedInfo](#locked-info) | 未解锁时的锁定原因与解锁条件说明，未返回时省略 |
+| `work_collect` | [WorkCollect](#work-collect) | 打工纪念卡收集进度信息，学习课程一般不返回 |
+| `field_20` | boolean | 宠物当前是否处于疲劳状态 |
+| `field_21` | boolean | 宠物当前是否生病 |
+| `field_22` | string | 疲劳状态说明文案 |
 | `button` | [EventButton](#event-button) | 操作按钮与可执行状态 |
+
+### 锁定说明（LockedInfo） {#locked-info}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 扩展数据，含义暂未明确 |
+| `field_2` | string | 未解锁原因或解锁条件提示文案 |
+| `field_3` | string | 前往解锁的跳转链接 |
+| `field_10` | boolean | 是否需要先完成前置课程 |
+| `field_11` | [PreCourseLocation](#pre-course-location) | 前置课程定位信息，无前置课程时省略 |
+
+### 前置课程定位（PreCourseLocation） {#pre-course-location}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 前置课程事件 ID（`event_id`） |
+| `field_2` | number | 前置课程所属学园阶段编号（`school_stage`） |
+| `field_3` | number | 前置课程所属年级编号（`school_grade`） |
+| `field_4` | string | 前置课程名称 |
+
+### 打工纪念卡收集进度（WorkCollect） {#work-collect}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | number | 已收集纪念卡数量 |
+| `field_2` | number | 该事件纪念卡总数 |
+| `field_3` | [WorkCollectCard[]](#work-collect-card) | 各纪念卡收集状态列表 |
+| `field_4` | boolean | 是否已全部集齐 |
+| `field_5` | string | 跳转对应成长图鉴详情的链接 |
+
+### 纪念卡收集状态（WorkCollectCard） {#work-collect-card}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 纪念卡图片地址或标识 |
+| `field_2` | boolean | 该纪念卡是否尚未收集（`false` 表示已收集） |
 
 ### 消耗明细（EventCost） {#event-cost}
 
@@ -197,13 +247,16 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
+| `field_1` | string | 扩展数据，含义暂未明确 |
 | `name` | string | 奖励名称 |
 | `icon` | string | 奖励图标地址 |
-| `amount_text` | string | 奖励数量展示文本 |
-| `amount` | string | 奖励数量，十进制整数字符串 |
-| `field_5`、`field_6`、`field_7` | string | 扩展数据，含义暂未明确 |
+| `amount` | string | 奖励总数量，十进制整数字符串（含雇佣加成时包含 `field_12` 部分） |
+| `field_5` | string | 扩展数据，含义暂未明确 |
+| `field_6` | string | 奖励卡片背景图片地址 |
+| `field_7` | string | 奖励说明提示文案 |
 | `type` | number | 奖励类型枚举值 |
-| `field_11`、`field_12` | string | 扩展数据，十进制整数字符串，含义暂未明确 |
+| `field_11` | string | 扩展数据，十进制整数字符串，含义暂未明确 |
+| `field_12` | string | 雇佣好友一起打工时的额外加成数量，十进制整数字符串；无加成时为 `"0"` |
 
 ### 课时进度（StudyCourseProcess） {#study-course-process}
 
@@ -218,7 +271,8 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `can_do` | boolean | 当前是否允许发起该课程 |
-| `field_21`、`field_22` | boolean | 扩展数据，含义暂未明确 |
-| `button_text` | string | 按钮文案 |
-| `toast_msg` | string | 不可发起时的提示原因 |
+| `is_owner_need_care` | boolean | 自己宠物当前是否需要先照顾/清理 |
+| `is_hiree_need_care` | boolean | 被雇佣的好友宠物当前是否需要先照顾/清理 |
+| `can_do` | boolean | 当前是否允许发起该活动（`true` 表示可执行） |
+| `toast_msg` | string | 不可发起时的提示原因文案 |
+| `button_text` | string | 操作按钮展示文案（如“开始打工”“去学习”） |

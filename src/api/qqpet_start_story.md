@@ -102,10 +102,10 @@
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `story_id` | string | 本次活动的任务 ID |
-| `field_2` | string | 扩展数据，说明待补充；十进制整数字符串 |
-| `begin_info` | [BeginInfo](#response-begin-info) | 活动开始信息 |
+| `field_2` | string | 距离下一阶段/步骤剩余秒数；十进制整数字符串 |
+| `begin_info` | [BeginInfo](#response-begin-info) | 活动开场提示信息 |
 | `status_info` | [StatusInfo](#response-status-info) | 活动状态信息 |
-| `pk_battle` | [PkBattle](#response-pk-battle) | PK 双方与战斗结果，非 PK 活动未返回时省略 |
+| `pk_battle` | [PkBattle](#response-pk-battle) | PK 双方与战斗信息，非 PK 活动未返回时省略 |
 | `begin_info_v2701` | [BeginInfoV2701](#response-begin-info-v2701) | 新版学习与打工启动详情，未返回时省略 |
 | `guide` | object | 活动触发的引导信息，未返回时省略 |
 
@@ -113,7 +113,7 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充 |
+| `field_1` | string | 活动开场提示文案 |
 
 ### response.begin_info_v2701（BeginInfoV2701） {#response-begin-info-v2701}
 
@@ -121,15 +121,15 @@
 | --- | --- | --- |
 | `event_type` | number | 活动类型（`6100` 学习、`6400` 打工等） |
 | `event_name` | string | 课程或打工事件名称 |
-| `stages` | object[] | 活动阶段节点列表 |
-| `start_time` | string | 开始时间（Unix 秒级时间戳），十进制整数字符串 |
-| `end_time` | string | 预计结束时间（Unix 秒级时间戳），十进制整数字符串 |
-| `total_seconds` | string | 总时长（秒），十进制整数字符串 |
-| `left_seconds` | string | 剩余时长（秒），十进制整数字符串 |
+| `stages` | [StoryStage[]](./qqpet_get_story_process#story-stage) | 活动分阶段进展节点列表 |
+| `start_time` | string | 活动开始时间戳（秒），十进制整数字符串 |
+| `end_time` | string | 原定预计结束时间戳（秒，不含加速道具缩减），十进制整数字符串 |
+| `deducted_seconds` | string | 使用加速道具已缩减的总秒数，十进制整数字符串 |
+| `real_end_time` | string | 当前实际预计结束时间戳（秒），十进制整数字符串 |
 | `school_stage` | number | 学园阶段编号 |
-| `study_info` | object | 学习附加信息，未返回时省略 |
-| `career_info` | object | 职业附加信息，未返回时省略 |
-| `field_33` | object | 扩展数据，含义暂未明确 |
+| `study_info` | object | 发起方用户快照（含学园阶段 `field_31`、年级 `field_32`、职业类型 `field_33`、职业等级 `field_34` 等），未返回时省略 |
+| `career_info` | object | 事件快照信息，未返回时省略 |
+| `field_33` | object | 协作方/对方用户快照（结构同 `study_info`，协作打工时返回被雇佣方快照），未返回时省略 |
 | `event_id` | string | 本次启动的课程或打工事件 ID |
 | `outdoor_version` | number | 户外功能版本 |
 
@@ -137,16 +137,16 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | number | 状态码（如 `2` 学习、`51` 打工、`101` 冒险、`151` PK） |
+| `field_1` | number | 状态码：`0` 空闲、`2` 学习中、`51` 打工中、`101` 冒险中、`151` PK 中 |
 | `field_2` | string | 剩余秒数，十进制整数字符串 |
 | `field_3` | string | 总时长（秒），十进制整数字符串 |
-| `field_4` | string | 开始时间（秒），十进制整数字符串 |
+| `field_4` | string | 开始时间（Unix 秒级时间戳），十进制整数字符串 |
 | `field_5` | boolean | 协作打工中是否处于被雇佣角色 |
-| `field_6` | [Field6](#response-status-info-field-6) | 协作打工另一方信息 |
-| `field_7` | string | 扩展数据，十进制整数字符串，说明待补充 |
+| `field_6` | [TargetUser](#response-status-info-field-6) | 协作打工另一方信息 |
+| `field_7` | string | 已通过鼓励累计扣减的时长（秒），十进制整数字符串 |
 | `outdoor_version` | number | 本次活动的户外版本号 |
 
-### response.status_info.field_6（Field6） {#response-status-info-field-6}
+### response.status_info.field_6（TargetUser） {#response-status-info-field-6}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -161,21 +161,23 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | [Field1](#response-pk-battle-field-1) | 扩展数据，说明待补充 |
-| `field_2` | [Field1](#response-pk-battle-field-1) | 扩展数据，说明待补充 |
-| `field_3` | [Field1](#response-pk-battle-field-1) | 扩展数据，说明待补充 |
-| `field_4` | [Field1](#response-pk-battle-field-1) | 扩展数据，说明待补充 |
-| `field_5` | number | 扩展数据，说明待补充 |
-| `field_6` | boolean | 扩展数据，说明待补充 |
+| `field_1` | [PkBattleSide](#response-pk-battle-field-1) | 参战方信息 1（如发起方/己方宠物） |
+| `field_2` | [PkBattleSide](#response-pk-battle-field-1) | 参战方信息 2（如对手宠物） |
+| `field_3` | [PkBattleSide](#response-pk-battle-field-1) | 参战方信息 3（如己方保镖） |
+| `field_4` | [PkBattleSide](#response-pk-battle-field-1) | 参战方信息 4（如对方保镖） |
+| `field_5` | number | PK 类型枚举值，具体枚举映射暂未明确 |
+| `field_6` | boolean | 扩展状态标记，含义暂未明确 |
 
-### response.pk_battle.field_1（Field1） {#response-pk-battle-field-1}
+### response.pk_battle.field_1（PkBattleSide） {#response-pk-battle-field-1}
+
+`pk_battle.field_1`～`field_4` 均使用该结构。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | number | 扩展数据，说明待补充 |
-| `field_2` | number | 扩展数据，说明待补充 |
-| `field_3` | number | 扩展数据，说明待补充 |
-| `field_4` | number | 扩展数据，说明待补充 |
-| `field_5` | string | 扩展数据，说明待补充 |
-| `field_6` | string | 扩展数据，说明待补充 |
-| `field_7` | object | 扩展数据，含义暂未明确 |
+| `field_1` | number | 主属性类型：`1` 智力、`2` 力量、`3` 魅力、`10` 综合 |
+| `field_2` | number | 扩展战斗数值，含义暂未明确 |
+| `field_3` | number | 扩展战斗数值，含义暂未明确 |
+| `field_4` | number | 扩展战斗数值，含义暂未明确 |
+| `field_5` | string | 扩展文案，含义暂未明确 |
+| `field_6` | string | 扩展文案，含义暂未明确 |
+| `field_7` | object | 参战宠物基础信息对象，子字段含义暂未明确 |

@@ -90,8 +90,8 @@
 | `event_name` | string | 打工事件名称；发起打工时原样传入 `qqpet_start_story` 的 `request.event_name` |
 | `cover_url` | string | 事件封面图片地址 |
 | `event_id` | string | 打工事件 ID；发起打工时原样传入 `qqpet_start_story` 的 `request.event_id`，不要自行构造 |
-| `is_completed` | boolean | 该打工事件是否处于锁定状态（`true` 表示尚未解锁，卡片呈锁定样式） |
-| `field_5` | boolean | 是否为新事件（`true` 时卡片右上角展示 `NEW` 角标） |
+| `is_locked` | boolean | 该打工事件是否处于锁定状态（`true` 表示尚未解锁，卡片呈锁定样式） |
+| `is_new` | boolean | 是否为新事件（`true` 时卡片右上角展示 `NEW` 角标） |
 | `event_level` | number | 委托品质等级，数值越大品质越高、同等耗时下报酬越高：`1` 蓝、`2` 紫、`3` 橙、`4` 红、`5` 彩（最高品质，客户端对 `>= 5` 展示高亮出场动效）；未下发时为 `0` |
 | `is_recommended` | boolean | 是否为推荐事件 |
 | `ui_id` | string | 关联的品质视觉配置 ID（对应 `event_uis[].ui_id`） |
@@ -128,10 +128,31 @@
 | `unusable_reason` | number | 不可使用原因枚举值 |
 | `use_limit` | string | 使用上限，十进制整数字符串 |
 | `used_count` | string | 已使用数量，十进制整数字符串 |
-| `field_6` | object | 附加道具属性信息，未返回时省略 |
-| `field_7` | string | 扩展数据，十进制整数字符串，含义暂未明确 |
-| `field_8`、`field_9` | string | 扩展数据，含义暂未明确 |
-| `field_10` | boolean | 扩展数据，含义暂未明确 |
+| `field_6` | [OutdoorPropExtra](#outdoor-prop-extra) | 道具恢复倒计时与数值加成明细，未返回时省略 |
+| `field_7` | string | 道具所属商城 `app_id`（如 `"356"` 学习道具、`"357"` 打工道具），十进制整数字符串 |
+| `field_8` | string | 道具效果简述文案（为空时回退商品名称） |
+| `field_9` | string | 道具卡片背景图片地址 |
+| `field_10` | boolean | 是否隐藏数量角标 |
+
+### 道具附加效果（OutdoorPropExtra） {#outdoor-prop-extra}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | boolean | 是否处于冷却/恢复倒计时中 |
+| `field_2` | string | 冷却/恢复结束时间戳（秒），十进制整数字符串 |
+| `field_3` | [OutdoorPropEffect](#outdoor-prop-effect) | 道具加速与属性/金币加成明细，未返回时省略 |
+
+### 道具加成明细（OutdoorPropEffect） {#outdoor-prop-effect}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 加速缩减的秒数，十进制整数字符串 |
+| `field_2` | string | 金币加成数值，十进制整数字符串 |
+| `field_11` | string | 智力加成数值，十进制整数字符串 |
+| `field_12` | string | 力量加成数值，十进制整数字符串 |
+| `field_13` | string | 魅力加成数值，十进制整数字符串 |
+| `field_14` | string | 随机属性加成数值，十进制整数字符串 |
+| `field_15` | boolean | 扩展数据，含义暂未明确 |
 
 <!--@include: ../../snippets/qqpet/prop_inventory.md-->
 

@@ -33,7 +33,7 @@
 | 参数 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `pet_id` | string | 否 | 宠物 ID，由 `qqpet_get_user_pet` 等接口返回，不能用 QQ 号代替 |
-| `tab` | number | 否 | 成长图鉴分类标签枚举值（学习或打工） |
+| `tab` | number | 否 | 成长图鉴分类标签枚举值：`1` 学习、`2` 职业（打工）、`3` 活动 |
 
 ## 返回值
 
@@ -53,10 +53,22 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展字段，含义暂未明确 |
-| `field_2` | number | 扩展字段，含义暂未明确 |
-| `field_3` | object[] | 扩展字段，含义暂未明确 |
-| `field_6` | object | 扩展字段，含义暂未明确 |
+| `field_1` | string | 分组标题名称 |
+| `field_2` | number | 分组排序/类型编号 |
+| `field_3` | [AlbumCard[]](#response-album-card) | 该分组下的成长图鉴相册卡片列表 |
+| `field_6` | [CollectionCard](./qqpet_get_growth_album_detail#response-featured-card) | 该分组的代表/特别收集卡信息，未下发时省略 |
+
+### response.sections[].field_3[]（AlbumCard） {#response-album-card}
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `field_1` | string | 相册 ID（`album_id`），查询 [qqpet_get_growth_album_detail](./qqpet_get_growth_album_detail) 时传入 `request.album_id` |
+| `field_2` | string | 相册标题名称 |
+| `field_3` | string | 相册封面图片地址 |
+| `field_4` | boolean | 该相册是否已解锁 |
+| `field_5` | string | 未解锁时的提示文案 |
+| `field_6` | number | 当前已收集卡片数量 |
+| `field_7` | number | 该相册卡片总数 |
 
 ### response.guide {#response-guide}
 

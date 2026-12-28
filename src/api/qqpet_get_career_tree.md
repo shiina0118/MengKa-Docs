@@ -58,41 +58,45 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | [Field1](#response-attributes-field-1) | 扩展数据，说明待补充 |
-| `field_2` | [Field1](#response-attributes-field-1) | 扩展数据，说明待补充 |
-| `field_3` | [Field1](#response-attributes-field-1) | 扩展数据，说明待补充 |
+| `field_1` | [AttrItem](#response-attributes-field-1) | 力量属性 |
+| `field_2` | [AttrItem](#response-attributes-field-1) | 智力属性 |
+| `field_3` | [AttrItem](#response-attributes-field-1) | 魅力属性 |
 
-### response.attributes.field_1（Field1） {#response-attributes-field-1}
+### response.attributes.field_1（AttrItem） {#response-attributes-field-1}
+
+`attributes.field_1`、`field_2`、`field_3` 均使用该结构。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充；十进制整数字符串 |
+| `field_1` | string | 属性名称 |
+| `field_2` | string | 属性图标地址 |
+| `field_3` | string | 当前属性值，十进制整数字符串 |
 
 ### response.careers[]（Career） {#response-careers}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | number | 扩展数据，说明待补充 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | string | 扩展数据，说明待补充 |
-| `field_4` | [Field4[]](#response-careers-field-4) | 扩展数据，说明待补充 |
+| `field_1` | number | 职业类型编号（`career_type`） |
+| `field_2` | string | 扩展字段，含义暂未明确 |
+| `field_3` | string | 职业名称 |
+| `field_4` | [CareerNode[]](#response-careers-field-4) | 该职业各职级节点列表 |
 
-### response.careers[].field_4[]（Field4） {#response-careers-field-4}
+### response.careers[].field_4[]（CareerNode） {#response-careers-field-4}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展数据，说明待补充 |
-| `field_2` | string | 扩展数据，说明待补充 |
-| `field_3` | number | 扩展数据，说明待补充 |
-| `field_4` | boolean | 扩展数据，说明待补充 |
-| `field_5` | boolean | 扩展数据，说明待补充 |
-| `field_6` | boolean | 扩展数据，说明待补充 |
-| `field_7` | object | 扩展数据，含义暂未明确 |
-| `field_8` | boolean | 扩展数据，说明待补充 |
-| `field_9` | string | 扩展数据，说明待补充 |
-| `field_10`、`field_11` | number | 当前等级经验进度与升级上限 |
-| `field_12` | boolean | 扩展状态标记，说明待补充 |
-| `field_13` | string | 扩展数据，十进制整数字符串，说明待补充 |
-| `field_14`、`field_15` | boolean | 扩展状态标记，说明待补充 |
+| `field_1` | string | 职级头衔名称（未解锁时页面展示为 `???`） |
+| `field_2` | string | 已解锁/待解锁状态的职级图标地址 |
+| `field_3` | number | 职业等级编号（`career_level`）：`100` 见习、`200` 初级、`300` 中级、`400` 高级、`500` 大师 |
+| `field_4` | boolean | 是否已解锁 |
+| `field_5` | boolean | 当前是否已佩戴该职级头衔 |
+| `field_6` | boolean | 是否已激活展示（`field_4` 与 `field_6` 同时为 `true` 时可佩戴） |
+| `field_7` | object | 职级详情对象；含旧版条件/简介/升职说明（`field_1`~`field_3`）、解锁奖励（`field_4`、`field_5`）以及新版晋升条件与奖励详情（`field_8`） |
+| `field_8` | boolean | 是否为占位节点（`true` 时作为空白占位，不展示节点内容） |
+| `field_9` | string | 未解锁状态的职级图标地址 |
+| `field_10` | number | 该职级星级上限（总星数） |
+| `field_11` | number | 该职级当前已点亮星数 |
+| `field_12` | boolean | 是否已满足晋升条件、待晋升解锁 |
+| `field_13` | string | 晋升所需金币费用，十进制整数字符串 |
+| `field_14` | boolean | 是否展示“去学习”引导按钮 |
+| `field_15` | boolean | 是否展示“去打工”引导按钮 |

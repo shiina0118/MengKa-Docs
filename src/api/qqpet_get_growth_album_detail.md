@@ -48,7 +48,7 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `tab` | number | 成长图鉴分类标签枚举值（学习或打工） |
+| `tab` | number | 成长图鉴分类标签枚举值：`1` 学习、`2` 职业（打工）、`3` 活动 |
 | `album_id` | string | 成长图鉴相册 ID，取自 `qqpet_get_growth_albums` 返回结果 |
 | `title` | string | 相册标题 |
 | `collected_count` | number | 当前已收集卡片数量 |
@@ -58,42 +58,42 @@
 | `desc` | string | 描述说明文案 |
 | `guide` | [object](#response-guide) | 新手或阶段引导信息，未下发时省略 |
 
-### response.featured_card {#response-featured-card}
+### response.featured_card（CollectionCard） {#response-featured-card}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展字段，含义暂未明确 |
-| `field_2` | number | 扩展字段，含义暂未明确 |
-| `field_3` | string | 扩展字段，含义暂未明确 |
+| `field_1` | string | 收集卡 ID |
+| `field_2` | number | 卡片类型枚举值（如 `1` 常规/课程卡、`2` 毕业卡展示“毕业于”日期、`3` 含底部叠加文案） |
+| `field_3` | string | 卡片名称 |
 | `field_4` | string | 扩展字段，含义暂未明确 |
-| `field_5` | boolean | 扩展字段，含义暂未明确 |
-| `field_6` | number | 扩展字段，含义暂未明确 |
-| `field_7` | boolean | 扩展字段，含义暂未明确 |
-| `field_8` | string | 扩展字段，含义暂未明确；十进制整数字符串 |
-| `field_9` | string | 扩展字段，含义暂未明确 |
-| `field_10` | string | 扩展字段，含义暂未明确 |
-| `field_11` | string | 扩展字段，含义暂未明确 |
-| `field_12` | string | 扩展字段，含义暂未明确 |
-| `field_13` | string | 扩展字段，含义暂未明确 |
-| `field_14` | boolean | 扩展字段，含义暂未明确 |
+| `field_5` | boolean | 是否已收集获得 |
+| `field_6` | number | 卡片品质枚举值（如 `1`~`3` 或 `1101`~`1105` 等档位） |
+| `field_7` | boolean | 是否具备高品级优先展示标记 |
+| `field_8` | string | 获得时间戳（秒），十进制整数字符串；未获得时为 `"0"` |
+| `field_9` | string | 未获得时的获取途径或解锁提示文案 |
+| `field_10` | string | 点击行动按钮的跳转链接 |
+| `field_11` | string | 卡片主图/动态图地址 |
+| `field_12` | string | 卡片前景/边框叠加图地址 |
+| `field_13` | string | 卡片静态底图地址 |
+| `field_14` | boolean | 是否为新获得卡片（展示 `NEW` 标记） |
 | `field_15` | string | 扩展字段，含义暂未明确 |
 | `field_16` | string | 扩展字段，含义暂未明确 |
-| `field_17` | string | 扩展字段，含义暂未明确 |
-| `field_18` | string | 扩展字段，含义暂未明确 |
+| `field_17` | string | 类型 `3` 卡片底部叠加展示的附加文案 |
+| `field_18` | string | 行动按钮文案（如“去学习”“去打工”） |
 
 ### response.card_groups[] {#response-card-groups}
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `field_1` | string | 扩展字段，含义暂未明确 |
-| `field_2` | string | 扩展字段，含义暂未明确 |
+| `field_1` | string | 分组标题名称 |
+| `field_2` | string | 所属子分组/阶段名称（用于页签或二级归类） |
 | `field_3` | boolean | 扩展字段，含义暂未明确 |
 | `field_4` | string | 扩展字段，含义暂未明确 |
-| `field_5` | object[] | 扩展字段，含义暂未明确 |
+| `field_5` | [CollectionCard[]](#response-featured-card) | 该分组内的收集卡列表 |
 | `field_6` | number | 扩展字段，含义暂未明确 |
 | `field_7` | number | 扩展字段，含义暂未明确 |
-| `field_8` | number | 扩展字段，含义暂未明确 |
-| `field_9` | string | 扩展字段，含义暂未明确 |
+| `field_8` | number | 子分组/阶段排序编号 |
+| `field_9` | string | 分组副标题或补充说明文案 |
 
 ### response.guide {#response-guide}
 
