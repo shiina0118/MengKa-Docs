@@ -90,11 +90,11 @@
 | `event_name` | string | 打工事件名称；发起打工时原样传入 `qqpet_start_story` 的 `request.event_name` |
 | `cover_url` | string | 事件封面图片地址 |
 | `event_id` | string | 打工事件 ID；发起打工时原样传入 `qqpet_start_story` 的 `request.event_id`，不要自行构造 |
-| `is_completed` | boolean | 是否已完成过该事件 |
-| `field_5` | boolean | 扩展数据，含义暂未明确 |
-| `event_level` | number | 打工事件星级/等级 |
+| `is_completed` | boolean | 该打工事件是否处于锁定状态（`true` 表示尚未解锁，卡片呈锁定样式） |
+| `field_5` | boolean | 是否为新事件（`true` 时卡片右上角展示 `NEW` 角标） |
+| `event_level` | number | 委托品质等级，数值越大品质越高、同等耗时下报酬越高：`1` 蓝、`2` 紫、`3` 橙、`4` 红、`5` 彩（最高品质，客户端对 `>= 5` 展示高亮出场动效）；未下发时为 `0` |
 | `is_recommended` | boolean | 是否为推荐事件 |
-| `ui_id` | string | 关联的视觉配置 ID（对应 `event_uis[].ui_id`） |
+| `ui_id` | string | 关联的品质视觉配置 ID（对应 `event_uis[].ui_id`） |
 | `detail` | [CourseDetail](./qqpet_get_study_courses#course-detail) | 事件耗时、消耗、奖励、雇佣加成、收集明信片与按钮可执行状态 |
 | `is_ongoing` | boolean | 当前是否正在执行该打工事件 |
 | `ongoing_text` | string | 进行中展示文案 |
@@ -115,9 +115,9 @@
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `ui_id` | string | 视觉配置 ID |
-| `bg_url` | string | 背景图片地址 |
-| `cover_url` | string | 封面图片地址 |
+| `ui_id` | string | 视觉配置 ID，与 `events[].ui_id` 对应 |
+| `bg_url` | string | 品质边框图片地址（含对应品质的卡片边框与左上角宝石角标） |
+| `cover_url` | string | 品质边框闪光叠加图片地址（高品质事件下发，未配置时为空字符串） |
 
 ### 可用打工道具（OutdoorProp） {#outdoor-prop}
 
